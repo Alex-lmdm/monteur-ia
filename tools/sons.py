@@ -73,8 +73,14 @@ class Erreur(Exception):
     pass
 
 
+# L'app HyperFrames numérote chaque élément du montage qu'elle ouvre (data-hf-id) : ce n'est pas une
+# retouche des sons. Sans ce filtre, toute pose après build_master.py --write puis une ouverture dans
+# l'app était refusée (« retouches »), alors que rien n'avait bougé (21/11/2026, Reel PromptMaster).
+IDS_APP_RE = re.compile(r'\s+data-hf-id="[^"]*"')
+
+
 def empreinte(contenu: str) -> str:
-    return hashlib.sha1(contenu.encode("utf-8")).hexdigest()[:10]
+    return hashlib.sha1(IDS_APP_RE.sub("", contenu).encode("utf-8")).hexdigest()[:10]
 
 
 def duree(path: Path) -> float:

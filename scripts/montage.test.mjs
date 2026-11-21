@@ -348,6 +348,40 @@ test('un son du catalogue à plusieurs prises sans trim est refusé (pose, mixag
 });
 
 // ---------------------------------------------------------------------------
+// 4 ter. L'app numérote les éléments qu'elle ouvre (data-hf-id) : ce n'est pas une retouche des sons
+// ---------------------------------------------------------------------------
+// Le 21/11/2026, chaque pose après build_master.py --write puis une ouverture dans l'app était refusée.
+test('les data-hf-id posés par l’app ne bloquent pas une nouvelle pose ; une vraie retouche, si', (t) => {
+  if (!outils(t, { ffmpeg: true })) return;
+  const dir = maison(t);
+  const reel = nouveauReel(dir);
+  python(reel, 'tools/build_master.py', '--write');
+  const modele = read(reel, 'tools/build_sfx.py');
+  const sons = (...args) => {
+    write(reel, 'tools/build_sfx.py', modele.replace('events.sort(key=lambda e: e[1])',
+      'events = [("starter/pop.mp3", 1.0, -14, None)]\nevents.sort(key=lambda e: e[1])'));
+    return spawnSync('python3', ['tools/build_sfx.py', ...args], { cwd: reel, encoding: 'utf8' });
+  };
+  let r = sons();
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const pose = read(reel, 'index.html');
+  // L'app numérote chaque élément : posé à nouveau, le bloc ne bouge pas.
+  let n = 0;
+  write(reel, 'index.html', pose.replace(/<(audio|hf-audio-group) /g, (_, tag) => `<${tag} data-hf-id="hf-${(n++).toString(36)}" `));
+  assert.ok(n > 1, 'des éléments numérotés');
+  r = sons();
+  assert.equal(r.status, 0, 'ids de l’app : pose acceptée\n' + r.stdout + r.stderr);
+  // Une vraie retouche (le volume d'un son) : refusée sans --ecraser, rien n'est écrit.
+  const retouche = read(reel, 'index.html').replace(/(id="sfx-01"[^>]*data-volume=")[0-9.]+"/, '$10.5"');
+  assert.notEqual(retouche, read(reel, 'index.html'), 'le volume du son est retouché');
+  write(reel, 'index.html', retouche);
+  r = sons();
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /les sons ont ete retouches a la main ou dans l'app/);
+  assert.equal(read(reel, 'index.html'), retouche, 'rien n’est écrit');
+});
+
+// ---------------------------------------------------------------------------
 // 5. Allure des sous-titres : casse, interligne, graisse, marge, encre (réglages de visual)
 // ---------------------------------------------------------------------------
 const regleCap = (css) => /\n\.cap \{\n  position: absolute;[\s\S]*?\n\}/.exec(css)[0];
