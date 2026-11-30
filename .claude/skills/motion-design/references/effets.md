@@ -3,7 +3,7 @@
 80 effets prêts à poser sur un Reel face caméra. Le client les voit en vidéo dans sa formation
 (module « Templates », chapitre de la bibliothèque d'effets), numérotés famille par famille, et les
 demande par numéro ou par nom : « mets l'effet 23 sur "Claude Code" », « un dolly zoom sur le hook »,
-« l'effet Poussière à la fin ». Liste dans le terminal : `python3 tools/effets.py liste [mot]`, table
+« la désintégration à la fin ». Liste dans le terminal : `python3 tools/effets.py liste [mot]`, table
 complète en bas de cette fiche.
 
 ## Quand
@@ -98,16 +98,16 @@ dans le dossier Monteur IA. Elle s'applique alors d'office à chaque montage, co
 | 11 | Mot derrière toi | Toi, détouré | Un mot géant apparaît derrière ta tête, toi devant. | detourage |
 | 12 | Anneau de texte | Toi, détouré | Un texte tourne autour de ta tête, il passe derrière puis devant. | detourage, suivi |
 | 13 | Cadran | Toi, détouré | Un cadran d'horloge imprimé tourne derrière ta tête, les heures défilent. | detourage |
-| 14 | Clones | Toi, détouré | Tu apparais cinq fois côte à côte, tous en train de parler. | detourage, plaque |
+| 14 | Cinq clones | Toi, détouré | Tu apparais cinq fois côte à côte, tous en train de parler. | detourage, plaque |
 | 15 | Cartes sur la tête | Toi, détouré | Des étiquettes s'empilent au-dessus de ta tête et suivent tes mouvements. | detourage, suivi |
 | 16 | Contour lumineux | Toi, détouré | Un trait de lumière à ta couleur dessine ta silhouette. | detourage |
 | 17 | Sortie du cadre | Toi, détouré | Ta vidéo dans un cadre arrondi, et ta tête qui dépasse par-dessus le bord. | detourage |
-| 18 | Poussière | Toi, détouré | Tu pars en poussière, emporté par le vent, et la pièce reste vide. | detourage, plaque, poussiere |
+| 18 | Désintégration | Toi, détouré | Tu pars en poussière, emporté par le vent, et la pièce reste vide. | detourage, plaque, poussiere |
 | 19 | Décor remplacé | Toi, détouré | Ta pièce disparaît, tu te retrouves sur le fond de ta marque. | detourage |
 | 20 | Calques éclatés | Toi, détouré | L'image se sépare en couches en 3D : le décor, toi, le texte. | detourage, plaque |
 | 21 | Page déchirée | Transitions | L'image se déchire comme du papier et laisse voir le plan suivant. | aucune |
 | 22 | Coup de sabre | Transitions | Un trait blanc coupe l'image, les deux moitiés glissent, tu continues à parler. | aucune |
-| 23 | Plongée dans une lettre | Transitions | On plonge dans une lettre géante pour arriver au plan suivant. | aucune |
+| 23 | Zoom dans la lettre | Transitions | On plonge dans une lettre géante pour arriver au plan suivant. | aucune |
 | 24 | Flash blanc | Transitions | Un éclair blanc d'appareil photo fait passer au plan suivant. | aucune |
 | 25 | Glitch | Transitions | L'image se brouille en pixels et en couleurs décalées, puis change. | aucune |
 | 26 | Fuite de lumière | Transitions | Une lueur orangée de pellicule traverse l'image. | aucune |
@@ -132,13 +132,13 @@ dans le dossier Monteur IA. Elle s'applique alors d'office à chaque montage, co
 | 45 | Reflet | Textes et titres | Un reflet de lumière glisse sur le titre, comme sur du métal. | aucune |
 | 46 | Vidéo dans le texte | Textes et titres | Un mot géant découpé dans ta vidéo : on te voit à travers les lettres. | aucune |
 | 47 | Texte qui s'inverse | Textes et titres | Le texte passe du blanc au noir selon ce qu'il recouvre, toujours lisible. | aucune |
-| 48 | Curseur Claude | Interfaces familières | Un curseur nommé Claude te sélectionne dans un cadre et te déplace. | detourage, plaque |
-| 49 | Commentaire qui tombe | Interfaces familières | Ton mot-clé se tape dans un vrai champ de commentaire, puis part. | avatar |
+| 48 | Glisser-déposer | Interfaces familières | Un curseur nommé Claude te sélectionne dans un cadre et te déplace. | detourage, plaque |
+| 49 | Commentaire Instagram | Interfaces familières | Ton mot-clé se tape dans un vrai champ de commentaire, puis part. | avatar |
 | 50 | Note vocale | Interfaces familières | Une note vocale de messagerie avec la vraie forme d'onde de ta voix. | onde, avatar |
 | 51 | Notification iPhone | Interfaces familières | Une vraie notification iPhone tombe du haut de l'écran. | aucune |
 | 52 | Échange ChatGPT | Interfaces familières | Une question se tape dans ChatGPT et la réponse s'écrit. | aucune |
 | 53 | Échange Claude | Interfaces familières | Une demande se tape dans Claude, qui réfléchit puis répond. | aucune |
-| 54 | Clavier qui devine | Interfaces familières | Un clavier d'iPhone tape le mot et propose trois suggestions. | aucune |
+| 54 | Clavier prédictif | Interfaces familières | Un clavier d'iPhone tape le mot et propose trois suggestions. | aucune |
 | 55 | Conversation | Interfaces familières | Des bulles de messages arrivent une à une, avec les trois petits points. | aucune |
 | 56 | App Notes | Interfaces familières | Une note se tape dans l'app Notes, ligne par ligne. | aucune |
 | 57 | Bouton S'abonner | Interfaces familières | Ta carte de profil Instagram avec le bouton S'abonner qui se fait cliquer. | avatar |

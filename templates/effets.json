@@ -148,7 +148,7 @@
   {
    "n": 14,
    "slug": "clones",
-   "nom": "Clones",
+   "nom": "Cinq clones",
    "famille": "Toi, détouré",
    "voit": "Tu apparais cinq fois côte à côte, tous en train de parler.",
    "origine": "recette maison",
@@ -194,7 +194,7 @@
   {
    "n": 18,
    "slug": "poussiere",
-   "nom": "Poussière",
+   "nom": "Désintégration",
    "famille": "Toi, détouré",
    "voit": "Tu pars en poussière, emporté par le vent, et la pièce reste vide.",
    "origine": "recette maison",
@@ -248,7 +248,7 @@
   {
    "n": 23,
    "slug": "plongee-lettre",
-   "nom": "Plongée dans une lettre",
+   "nom": "Zoom dans la lettre",
    "famille": "Transitions",
    "voit": "On plonge dans une lettre géante pour arriver au plan suivant.",
    "origine": "bloc officiel adapté",
@@ -473,7 +473,7 @@
   {
    "n": 48,
    "slug": "curseur-claude",
-   "nom": "Curseur Claude",
+   "nom": "Glisser-déposer",
    "famille": "Interfaces familières",
    "voit": "Un curseur nommé Claude te sélectionne dans un cadre et te déplace.",
    "origine": "bloc officiel adapté",
@@ -485,7 +485,7 @@
   {
    "n": 49,
    "slug": "commentaire",
-   "nom": "Commentaire qui tombe",
+   "nom": "Commentaire Instagram",
    "famille": "Interfaces familières",
    "voit": "Ton mot-clé se tape dans un vrai champ de commentaire, puis part.",
    "origine": "bloc officiel adapté",
@@ -535,7 +535,7 @@
   {
    "n": 54,
    "slug": "clavier-qui-devine",
-   "nom": "Clavier qui devine",
+   "nom": "Clavier prédictif",
    "famille": "Interfaces familières",
    "voit": "Un clavier d'iPhone tape le mot et propose trois suggestions.",
    "origine": "recette maison",
