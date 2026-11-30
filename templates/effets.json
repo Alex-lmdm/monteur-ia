@@ -526,7 +526,7 @@
   {
    "n": 53,
    "slug": "echange-claude",
-   "nom": "Échange Claude",
+   "nom": "Barre de prompt",
    "famille": "Interfaces familières",
    "voit": "Une demande se tape dans Claude, qui réfléchit puis répond.",
    "origine": "bloc officiel adapté",

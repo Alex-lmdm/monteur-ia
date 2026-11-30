@@ -137,7 +137,7 @@ dans le dossier Monteur IA. Elle s'applique alors d'office à chaque montage, co
 | 50 | Note vocale | Interfaces familières | Une note vocale de messagerie avec la vraie forme d'onde de ta voix. | onde, avatar |
 | 51 | Notification iPhone | Interfaces familières | Une vraie notification iPhone tombe du haut de l'écran. | aucune |
 | 52 | Échange ChatGPT | Interfaces familières | Une question se tape dans ChatGPT et la réponse s'écrit. | aucune |
-| 53 | Échange Claude | Interfaces familières | Une demande se tape dans Claude, qui réfléchit puis répond. | aucune |
+| 53 | Barre de prompt | Interfaces familières | Une demande se tape dans Claude, qui réfléchit puis répond. | aucune |
 | 54 | Clavier prédictif | Interfaces familières | Un clavier d'iPhone tape le mot et propose trois suggestions. | aucune |
 | 55 | Conversation | Interfaces familières | Des bulles de messages arrivent une à une, avec les trois petits points. | aucune |
 | 56 | App Notes | Interfaces familières | Une note se tape dans l'app Notes, ligne par ligne. | aucune |
