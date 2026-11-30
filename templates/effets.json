@@ -787,6 +787,119 @@
    "voit": "Une bulle de BD dessinée à la main sort de ta bouche avec le texte.",
    "origine": "bloc officiel",
    "prepa": []
+  },
+  {
+   "n": 81,
+   "slug": "mur-de-texte",
+   "nom": "Mur de texte",
+   "famille": "Toi, détouré",
+   "voit": "Des rangées du même mot défilent derrière toi, sur la pièce assombrie.",
+   "origine": "recette maison",
+   "prepa": [
+    "detourage",
+    "plaque"
+   ]
+  },
+  {
+   "n": 82,
+   "slug": "pile-de-cartes",
+   "nom": "Pile de cartes",
+   "famille": "Interfaces familières",
+   "voit": "Ta vidéo devient une carte en bas, des cartes s'empilent au-dessus.",
+   "origine": "recette maison",
+   "prepa": []
+  },
+  {
+   "n": 83,
+   "slug": "mots-en-profondeur",
+   "nom": "Mots en profondeur",
+   "famille": "Toi, détouré",
+   "voit": "Les mots que tu dis s'éparpillent autour de toi, devant et derrière.",
+   "origine": "recette maison",
+   "prepa": [
+    "detourage"
+   ]
+  },
+  {
+   "n": 84,
+   "slug": "panneaux-de-verre",
+   "nom": "Panneaux de verre",
+   "famille": "Interfaces familières",
+   "voit": "Des panneaux de verre flottent : miniatures, une demande qui se tape, une coche.",
+   "origine": "recette maison",
+   "prepa": []
+  },
+  {
+   "n": 85,
+   "slug": "toi-en-sticker",
+   "nom": "Toi en sticker",
+   "famille": "Toi, détouré",
+   "voit": "L'image se fige, tu deviens un autocollant sur fond de rayons, avec une note.",
+   "origine": "recette maison",
+   "prepa": [
+    "detourage",
+    "sticker"
+   ]
+  },
+  {
+   "n": 86,
+   "slug": "etiquette-collee",
+   "nom": "Étiquette collée",
+   "famille": "Annotations",
+   "voit": "Une étiquette à ta couleur se colle d'un coup sur le mur, à côté de toi.",
+   "origine": "recette maison",
+   "prepa": []
+  },
+  {
+   "n": 87,
+   "slug": "lumiere-eteinte",
+   "nom": "Lumière éteinte",
+   "famille": "Toi, détouré",
+   "voit": "La pièce s'éteint, toi tu restes éclairé, un mot géant apparaît dans le noir.",
+   "origine": "recette maison",
+   "prepa": [
+    "detourage",
+    "plaque"
+   ]
+  },
+  {
+   "n": 88,
+   "slug": "etiquettes-pointees",
+   "nom": "Étiquettes pointées",
+   "famille": "Annotations",
+   "voit": "Des étiquettes reliées par un trait pointent sur toi et suivent ta tête.",
+   "origine": "recette maison",
+   "prepa": [
+    "detourage",
+    "suivi"
+   ]
+  },
+  {
+   "n": 89,
+   "slug": "eclats-3d",
+   "nom": "Éclats 3D",
+   "famille": "Looks",
+   "voit": "L'image se brise en rectangles qui flottent en 3D, puis se recolle.",
+   "origine": "recette maison",
+   "prepa": []
+  },
+  {
+   "n": 90,
+   "slug": "pastilles",
+   "nom": "Pastilles",
+   "famille": "Annotations",
+   "voit": "Des pastilles de verre apparaissent en rang, une par idée.",
+   "origine": "recette maison",
+   "prepa": []
+  },
+  {
+   "n": 91,
+   "slug": "titre-elegant",
+   "nom": "Titre élégant",
+   "famille": "Textes et titres",
+   "voit": "Une carte plein écran où un titre en serif italique se compose.",
+   "origine": "recette maison",
+   "prepa": []
   }
  ]
 }

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 88 · Étiquettes pointées (bibliothèque d'effets Monteur IA).
+  Des étiquettes reliées par un trait pointent sur la personne, façon fiche d'annotation : la
+  première sur la tête (elle suit ses mouvements, suivi calculé dans la vidéo détourée), la seconde
+  sur le buste. Le trait se dessine, puis l'étiquette s'ouvre. Réglages : les textes, les instants.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { position: absolute; inset: 0; transform-origin: 480px 640px; }
+  #traits { position: absolute; left: 0; top: 0; }
+  .chip { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 14px; padding: 12px 24px 12px 12px; border-radius: 999px;
+    background: #fff; color: #111; font-family: var(--brand-font-body, Poppins), sans-serif; font-weight: 700; font-size: 36px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.3); white-space: nowrap; opacity: 0; transform-origin: 0 50%; }
+  .chip b { min-width: 46px; height: 46px; border-radius: 50%; background: var(--brand-accent); color: var(--brand-contrast);
+    display: grid; place-items: center; font-size: 24px; }
+  .point { fill: #fff; stroke: var(--brand-accent); stroke-width: 5; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e88" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="v" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div>
+  <svg id="traits" class="clip" width="1080" height="1920" viewBox="0 0 1080 1920" data-start="0" data-duration="5.2" data-track-index="2">
+    <line id="l1" stroke="#fff" stroke-width="4" x1="0" y1="0" x2="0" y2="0"/><circle id="p1" class="point" r="12" cx="0" cy="0"/>
+    <line id="l2" stroke="#fff" stroke-width="4" x1="0" y1="0" x2="0" y2="0"/><circle id="p2" class="point" r="12" cx="0" cy="0"/></svg>
+  <div id="c1" class="chip clip" data-start="0" data-duration="5.2" data-track-index="3"><b>01</b>monté par Claude</div>
+  <div id="c2" class="chip clip" data-start="0" data-duration="5.2" data-track-index="4"><b>02</b>zéro logiciel</div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const tl = gsap.timeline({ paused: true });
+  // graine fixe : le « hasard » est le même à chaque rendu
+  let graine = 0x1234567;
+  const alea = () => (graine = (graine * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const SUIVI = [[0.0, 520, 439], [0.067, 520, 439], [0.133, 516, 442], [0.2, 504, 446], [0.267, 488, 452], [0.333, 481, 454], [0.4, 482, 456], [0.467, 487, 457], [0.533, 492, 460], [0.6, 494, 464], [0.667, 494, 467], [0.733, 494, 468], [0.8, 493, 469], [0.867, 491, 468], [0.933, 489, 466], [1.0, 486, 463], [1.067, 484, 460], [1.133, 484, 458], [1.2, 486, 457], [1.267, 490, 457], [1.333, 496, 455], [1.4, 502, 452], [1.467, 506, 449], [1.533, 508, 449], [1.6, 508, 450], [1.667, 507, 451], [1.733, 508, 452], [1.8, 509, 453], [1.867, 509, 452], [1.933, 509, 452], [2.0, 508, 452], [2.067, 508, 453], [2.133, 506, 455], [2.2, 503, 455], [2.267, 500, 454], [2.333, 499, 453], [2.4, 498, 454], [2.467, 497, 455], [2.533, 498, 456], [2.6, 498, 456], [2.667, 497, 457], [2.733, 496, 457], [2.8, 498, 456], [2.867, 503, 452], [2.933, 508, 449], [3.0, 510, 449], [3.067, 510, 449], [3.133, 510, 447], [3.2, 510, 445], [3.267, 510, 445], [3.333, 512, 445], [3.4, 514, 445], [3.467, 515, 445], [3.533, 514, 445], [3.6, 513, 446], [3.667, 512, 447], [3.733, 508, 447], [3.8, 499, 448], [3.867, 490, 450], [3.933, 484, 451], [4.0, 481, 452], [4.067, 480, 452], [4.133, 481, 451], [4.2, 480, 451], [4.267, 480, 451], [4.333, 480, 451], [4.4, 480, 450], [4.467, 482, 449], [4.533, 485, 448], [4.6, 488, 449], [4.667, 492, 450], [4.733, 494, 450], [4.8, 495, 449], [4.867, 496, 448], [4.933, 498, 447], [5.0, 498, 447], [5.067, 499, 447], [5.133, 504, 450], [5.2, 510, 453], [5.267, 514, 456]], PAS = 1 / 15, A1 = 1.27, A2 = 2.68, SORT = 4.6;
+  const tete = (t) => SUIVI[Math.min(SUIVI.length - 1, Math.round(t * 15))];
+  tl.set(["#l1"], { opacity: 0 }, 0); tl.set(["#p1"], { opacity: 0 }, 0); tl.set(["#l2"], { opacity: 0 }, 0); tl.set(["#p2"], { opacity: 0 }, 0);
+  for (let t = A1; t <= SORT; t += PAS) {
+    const [, cx, haut] = tete(t), px = cx - 40, py = haut + 60, bx = 150, by = haut - 150;
+    const k = Math.min(1, (t - A1) / 0.3);
+    tl.set("#p1", { attr: { cx: px, cy: py } }, t);
+    tl.set("#l1", { attr: { x1: px, y1: py, x2: px + (bx + 160 - px) * k, y2: py + (by + 32 - py) * k } }, t);
+    tl.set("#c1", { x: bx, y: by }, t);
+  }
+  tl.set("#p1", { opacity: 1 }, A1); tl.set("#l1", { opacity: 1 }, A1);
+  tl.fromTo("#c1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, A1 + 0.3);
+  // la seconde : un point fixe sur le buste, l'étiquette en bas à droite
+  const P2 = [560, 1180], B2 = [600, 1400];
+  tl.set("#p2", { attr: { cx: P2[0], cy: P2[1] }, opacity: 1 }, A2);
+  tl.set("#l2", { opacity: 1 }, A2);
+  tl.fromTo("#l2", { attr: { x1: P2[0], y1: P2[1], x2: P2[0], y2: P2[1] } }, { attr: { x2: B2[0] + 40, y2: B2[1] }, duration: 0.3, ease: "power2.out" }, A2);
+  tl.set("#c2", { x: B2[0], y: B2[1] }, 0);
+  tl.fromTo("#c2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, A2 + 0.3);
+  ["#c1", "#c2", "#traits"].forEach((c) => tl.to(c, { opacity: 0, duration: 0.25 }, SORT));
+  window.__timelines["e88"] = tl;
+</script>
+</body>
+</html>

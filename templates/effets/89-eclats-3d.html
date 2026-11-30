@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 89 · Éclats 3D (bibliothèque d'effets Monteur IA).
+  L'image se brise en rectangles (huit copies de la vidéo, chacune dans sa case) qui s'écartent en
+  profondeur, chacun avec son liseré, flottent un instant pendant que la vidéo continue, puis se
+  recollent d'un coup. Réglages : les cases (ECLATS), ECLATE, RECOLLE, la force.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { position: absolute; inset: 0; transform-origin: 480px 640px; }
+  #scene { position: absolute; inset: 0; perspective: 1700px; background: var(--brand-bg); }
+  .eclat { position: absolute; overflow: hidden; outline: 2px solid rgba(255,255,255,0); }
+  .eclat video { position: absolute; width: 1080px; height: 1920px; object-fit: cover; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e89" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="scene" class="clip" data-start="0" data-duration="5.2" data-track-index="0"><div class="eclat" id="e0" style="left:0px;top:0px;width:380px;height:620px"><video id="v0" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="1" style="left:0px;top:0px"></video></div><div class="eclat" id="e1" style="left:380px;top:0px;width:330px;height:520px"><video id="v1" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="2" style="left:-380px;top:0px"></video></div><div class="eclat" id="e2" style="left:710px;top:0px;width:370px;height:700px"><video id="v2" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="3" style="left:-710px;top:0px"></video></div><div class="eclat" id="e3" style="left:0px;top:620px;width:380px;height:640px"><video id="v3" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="4" style="left:0px;top:-620px"></video></div><div class="eclat" id="e4" style="left:380px;top:520px;width:330px;height:760px"><video id="v4" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="5" style="left:-380px;top:-520px"></video></div><div class="eclat" id="e5" style="left:710px;top:700px;width:370px;height:580px"><video id="v5" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="6" style="left:-710px;top:-700px"></video></div><div class="eclat" id="e6" style="left:0px;top:1260px;width:560px;height:660px"><video id="v6" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="7" style="left:0px;top:-1260px"></video></div><div class="eclat" id="e7" style="left:560px;top:1280px;width:520px;height:640px"><video id="v7" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="8" style="left:-560px;top:-1280px"></video></div></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const tl = gsap.timeline({ paused: true });
+  // graine fixe : le « hasard » est le même à chaque rendu
+  let graine = 0x1234567;
+  const alea = () => (graine = (graine * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const ECLATS = [[0, 0, 380, 620], [380, 0, 330, 520], [710, 0, 370, 700], [0, 620, 380, 640], [380, 520, 330, 760], [710, 700, 370, 580], [0, 1260, 560, 660], [560, 1280, 520, 640]], ECLATE = 1.27, RECOLLE = 3.9;
+  ECLATS.forEach(([x, y, w, h], i) => {
+    const cx = x + w / 2 - 540, cy = y + h / 2 - 960;
+    const z = -180 + alea() * 420, rx = (alea() - 0.5) * 22, ry = (alea() - 0.5) * 26;
+    const id = "#e" + i;
+    tl.to(id, { x: cx * 0.16, y: cy * 0.1, z, rotationX: rx, rotationY: ry, outlineColor: "rgba(255,255,255,0.85)", duration: 0.35, ease: "power3.out" }, ECLATE);
+    tl.to(id, { x: cx * 0.2, y: cy * 0.13, z: z * 1.15, duration: RECOLLE - ECLATE - 0.35, ease: "sine.inOut" }, ECLATE + 0.35);
+    tl.to(id, { x: 0, y: 0, z: 0, rotationX: 0, rotationY: 0, outlineColor: "rgba(255,255,255,0)", duration: 0.25, ease: "power4.in" }, RECOLLE);
+  });
+  window.__timelines["e89"] = tl;
+</script>
+</body>
+</html>

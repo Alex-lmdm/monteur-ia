@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 90 · Pastilles (bibliothèque d'effets Monteur IA).
+  Des pastilles de verre apparaissent une à une en rang sur le buste, au fil de ce qui est dit, chacune
+  avec son petit repère (une pastille de couleur, « Aa », une étoile). Réglages : les pastilles (texte,
+  repère, instant), la hauteur du rang.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { position: absolute; inset: 0; transform-origin: 480px 640px; }
+  #rang { position: absolute; left: 0; width: 1080px; top: 1270px; display: flex; justify-content: center; gap: 18px; }
+  .pastille { display: flex; align-items: center; gap: 14px; padding: 14px 28px 14px 16px; border-radius: 999px;
+    background: rgba(20,20,22,0.55); border: 1.5px solid rgba(255,255,255,0.35); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    color: #fff; font-family: var(--brand-font-body, Poppins), sans-serif; font-weight: 700; font-size: 42px; opacity: 0; }
+  .rep { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; font-weight: 800; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e90" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="v" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div>
+  <div id="rang" class="clip" data-start="0" data-duration="5.2" data-track-index="2">
+    <div class="pastille" id="pa1"><span class="rep" style="background:var(--brand-accent)"></span>tes couleurs</div>
+    <div class="pastille" id="pa2"><span class="rep" style="background:#fff;color:#111">Aa</span>ta police</div>
+    <div class="pastille" id="pa3"><span class="rep" style="background:#fff;color:#111">★</span>ton style</div>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const tl = gsap.timeline({ paused: true });
+  // graine fixe : le « hasard » est le même à chaque rendu
+  let graine = 0x1234567;
+  const alea = () => (graine = (graine * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const QUAND = [1.27, 2.01, 2.68], SORT = 4.6;
+  QUAND.forEach((t, i) => tl.fromTo("#pa" + (i + 1), { opacity: 0, scale: 0.4, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, t));
+  [1, 2, 3].forEach((i) => tl.to("#pa" + i, { opacity: 0, y: 14, duration: 0.2, ease: "power2.in" }, SORT + i * 0.04));
+  window.__timelines["e90"] = tl;
+</script>
+</body>
+</html>

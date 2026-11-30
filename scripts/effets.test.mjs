@@ -20,12 +20,12 @@ const modele = (e) => read(root, `templates/effets/${String(e.n).padStart(2, '0'
 // Les seuls chemins vers la galerie que tools/effets.py sait réécrire.
 const CHEMINS = /\.\.\/(assets\/temoin|assets\/logos\/|assets\/fonts\/|assets\/baked\/|assets\/vendor\/|brand\/)/;
 
-test('le catalogue numérote 80 effets sans trou, chacun avec son modèle', () => {
-  assert.equal(catalogue.length, 80);
+test('le catalogue numérote ses effets sans trou, chacun avec son modèle', () => {
+  assert.ok(catalogue.length >= 80);
   catalogue.forEach((e, i) => assert.equal(e.n, i + 1));
-  assert.equal(new Set(catalogue.map((e) => e.slug)).size, 80);
+  assert.equal(new Set(catalogue.map((e) => e.slug)).size, catalogue.length);
   const modeles = fs.readdirSync(path.join(root, 'templates/effets')).filter((f) => f.endsWith('.html'));
-  assert.equal(modeles.length, 80);
+  assert.equal(modeles.length, catalogue.length);
   for (const e of catalogue) assert.ok(e.nom && e.famille && e.voit, `effet ${e.n} incomplet`);
 });
 
@@ -54,7 +54,7 @@ test('la préparation de chaque effet suit ce que son modèle demande', () => {
     const html = modele(e);
     const besoin = (cle, quoi) => assert.equal(e.prepa.includes(quoi), html.includes(cle), `effet ${e.n} : ${quoi}`);
     besoin('temoin-plaque.jpg', 'plaque');
-    const detoure = ['temoin-detoure.webm', 'temoin-plaque.jpg', 'const SUIVI = ', 'temoin-gravure.mp4'].some((c) => html.includes(c));
+    const detoure = ['temoin-detoure.webm', 'temoin-plaque.jpg', 'const SUIVI = ', 'temoin-gravure.mp4', 'temoin-sticker.png'].some((c) => html.includes(c));
     assert.equal(e.prepa.includes('detourage'), detoure, `effet ${e.n} : detourage`);
     besoin('const SUIVI = ', 'suivi');
     besoin('const BARRES = ', 'onde');

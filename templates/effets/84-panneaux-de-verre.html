@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 84 · Panneaux de verre (bibliothèque d'effets Monteur IA).
+  Des panneaux de verre dépoli flottent devant la vidéo : une grille de miniatures (la vidéo elle-même,
+  recadrée), une barre de demande où le texte se tape, puis un rond qui charge et se change en coche.
+  Le verre floute ce qui est derrière lui (backdrop-filter). Réglages : DEMANDE, instants, places.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { position: absolute; inset: 0; transform-origin: 480px 640px; }
+  .verre { position: absolute; border-radius: 34px; background: rgba(255,255,255,0.16); border: 1.5px solid rgba(255,255,255,0.5);
+    backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25); opacity: 0; }
+  #grille { left: 110px; top: 250px; width: 330px; height: 330px; padding: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .mini { position: relative; border-radius: 16px; overflow: hidden; }
+  .mini video { position: absolute; width: 300px; height: 533px; object-fit: cover; }
+  #barre { left: 140px; top: 1370px; width: 800px; height: 118px; display: flex; align-items: center; padding: 0 22px 0 36px;
+    font-family: var(--brand-font-body, Poppins), sans-serif; font-size: 42px; font-weight: 600; color: #fff; }
+  #saisie { flex: 1; white-space: nowrap; }
+  #saisie span { display: none; }
+  #envoi { width: 76px; height: 76px; border-radius: 50%; background: var(--brand-accent); display: grid; place-items: center; }
+  #rond { left: 720px; top: 600px; width: 230px; height: 230px; display: grid; place-items: center; }
+  #roue { width: 110px; height: 110px; border-radius: 50%; border: 10px solid rgba(255,255,255,0.3); border-top-color: #fff; }
+  #coche { position: absolute; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e84" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="v" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div>
+  <div id="grille" class="verre clip" data-start="0" data-duration="5.2" data-track-index="2">
+    <div class="mini"><video id="g1" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="10" style="left:-70px;top:-60px"></video></div>
+    <div class="mini"><video id="g2" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="11" style="left:-90px;top:-120px;transform:scale(1.5)"></video></div>
+    <div class="mini"><video id="g3" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="12" style="left:-60px;top:-200px"></video></div>
+    <div class="mini"><video id="g4" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="13" style="left:-110px;top:-40px;transform:scale(1.3)"></video></div>
+  </div>
+  <div id="barre" class="verre clip" data-start="0" data-duration="5.2" data-track-index="3"><span id="saisie"></span>
+    <span id="envoi"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+  <div id="rond" class="verre clip" data-start="0" data-duration="5.2" data-track-index="4"><div id="roue"></div>
+    <svg id="coche" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="var(--brand-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const tl = gsap.timeline({ paused: true });
+  // graine fixe : le « hasard » est le même à chaque rendu
+  let graine = 0x1234567;
+  const alea = () => (graine = (graine * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const DEMANDE = "Monte-la dans mon style", TAPE = 1.75, ENVOI = 3.15, FINI = 4.15, SORT = 4.7;
+  const zone = document.getElementById("saisie");
+  const lettres = [...DEMANDE].map((c) => { const s = document.createElement("span"); s.textContent = c; zone.appendChild(s); return s; });
+  tl.fromTo("#grille", { opacity: 0, scale: 0.85, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 1.15);
+  tl.to("#grille", { y: -14, duration: 2.2, ease: "sine.inOut" }, 1.6);
+  tl.fromTo("#barre", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, TAPE - 0.3);
+  lettres.forEach((s, i) => tl.set(s, { display: "inline" }, TAPE + i * ((ENVOI - 0.25 - TAPE) / lettres.length)));
+  tl.to("#envoi", { scale: 0.85, duration: 0.08 }, ENVOI); tl.to("#envoi", { scale: 1, duration: 0.15 }, ENVOI + 0.08);
+  tl.fromTo("#rond", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, ENVOI + 0.1);
+  tl.fromTo("#roue", { rotation: 0 }, { rotation: 540, duration: FINI - ENVOI, ease: "none" }, ENVOI + 0.1);
+  tl.set("#roue", { opacity: 0 }, FINI);
+  tl.fromTo("#coche", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, FINI);
+  tl.to("#grille", { opacity: 0, duration: 0.25 }, SORT); tl.to("#barre", { opacity: 0, duration: 0.25 }, SORT); tl.to("#rond", { opacity: 0, duration: 0.25 }, SORT);
+  window.__timelines["e84"] = tl;
+</script>
+</body>
+</html>

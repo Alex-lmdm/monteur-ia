@@ -1,6 +1,6 @@
 # Bibliothèque d'effets
 
-80 effets prêts à poser sur un Reel face caméra. Le client les voit en vidéo dans sa formation
+91 effets prêts à poser sur un Reel face caméra. Le client les voit en vidéo dans sa formation
 (module « Templates », chapitre de la bibliothèque d'effets), numérotés famille par famille, et les
 demande par numéro ou par nom : « mets l'effet 23 sur "Claude Code" », « un dolly zoom sur le hook »,
 « la désintégration à la fin ». Liste dans le terminal : `python3 tools/effets.py liste [mot]`, table
@@ -165,4 +165,15 @@ dans le dossier Monteur IA. Elle s'applique alors d'office à chaque montage, co
 | 78 | Flèche dessinée | Annotations | Une flèche au feutre se dessine et pointe un détail. | aucune |
 | 79 | Projecteur | Annotations | Tout s'assombrit sauf un cercle de lumière sur ce qui compte. | aucune |
 | 80 | Bulle dessinée | Annotations | Une bulle de BD dessinée à la main sort de ta bouche avec le texte. | aucune |
+| 81 | Mur de texte | Toi, détouré | Des rangées du même mot défilent derrière toi, sur la pièce assombrie. | detourage, plaque |
+| 82 | Pile de cartes | Interfaces familières | Ta vidéo devient une carte en bas, des cartes s'empilent au-dessus. | aucune |
+| 83 | Mots en profondeur | Toi, détouré | Les mots que tu dis s'éparpillent autour de toi, devant et derrière. | detourage |
+| 84 | Panneaux de verre | Interfaces familières | Des panneaux de verre flottent : miniatures, une demande qui se tape, une coche. | aucune |
+| 85 | Toi en sticker | Toi, détouré | L'image se fige, tu deviens un autocollant sur fond de rayons, avec une note. | detourage, sticker |
+| 86 | Étiquette collée | Annotations | Une étiquette à ta couleur se colle d'un coup sur le mur, à côté de toi. | aucune |
+| 87 | Lumière éteinte | Toi, détouré | La pièce s'éteint, toi tu restes éclairé, un mot géant apparaît dans le noir. | detourage, plaque |
+| 88 | Étiquettes pointées | Annotations | Des étiquettes reliées par un trait pointent sur toi et suivent ta tête. | detourage, suivi |
+| 89 | Éclats 3D | Looks | L'image se brise en rectangles qui flottent en 3D, puis se recolle. | aucune |
+| 90 | Pastilles | Annotations | Des pastilles de verre apparaissent en rang, une par idée. | aucune |
+| 91 | Titre élégant | Textes et titres | Une carte plein écran où un titre en serif italique se compose. | aucune |
 <!-- FIN DE LA TABLE -->

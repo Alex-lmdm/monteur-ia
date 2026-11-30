@@ -369,6 +369,11 @@ def preparer(args) -> None:
         lancer(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", d / "assets/passage.mp4", "-frames:v", "1",
                 "-update", "1", "-q:v", "2", d / "assets/passage-arret.jpg"], "l'image figée")
         notes.append(f"image figée prise à {t:.2f} s (--instant pour une autre)")
+    if "sticker" in prepa:
+        t = args.instant if args.instant is not None else round(b["duree"] * 0.25, 2)
+        lancer(["ffmpeg", "-v", "error", "-y", "-c:v", "libvpx-vp9", "-ss", f"{t:.3f}", "-i", d / "assets/passage-detoure.webm",
+                "-frames:v", "1", "-update", "1", d / "assets/passage-sticker.png"], "l'autocollant (image détourée figée)")
+        notes.append(f"autocollant pris à {t:.2f} s : mets FIGE du modèle à cet instant (--instant pour un autre)")
     if "rampe" in prepa:
         notes.append("rampe : " + rampe(src, zone, b["debut"], b["duree"], b["images"], d / "assets/passage-rampe.mp4"))
     if "onde" in prepa:
@@ -476,7 +481,7 @@ def main() -> None:
     p.add_argument("--fin", type=float)
     p.add_argument("--cadrage", choices=("decor", "plein"), default="decor",
                    help="decor = la vidéo telle que filmée (réglage des sections decor) ; plein = cadrage du visage plein écran")
-    p.add_argument("--instant", type=float, help="image figée (effet 8) ou départ de la poussière (effet 18), en s")
+    p.add_argument("--instant", type=float, help="image figée (effet 8), départ de la désintégration (18) ou autocollant (85), en s")
     p.add_argument("--avatar", help="photo de profil des interfaces (commentaire, post, note vocale)")
     p.add_argument("--remplacer", action="store_true", help="repartir du modèle (efface les retouches)")
     p = sp.add_parser("rendre")
