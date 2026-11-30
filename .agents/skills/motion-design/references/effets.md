@@ -132,7 +132,7 @@ dans le dossier Monteur IA. Elle s'applique alors d'office à chaque montage, co
 | 45 | Reflet | Textes et titres | Un reflet de lumière glisse sur le titre, comme sur du métal. | aucune |
 | 46 | Vidéo dans le texte | Textes et titres | Un mot géant découpé dans ta vidéo : on te voit à travers les lettres. | aucune |
 | 47 | Texte qui s'inverse | Textes et titres | Le texte passe du blanc au noir selon ce qu'il recouvre, toujours lisible. | aucune |
-| 48 | Glisser-déposer | Interfaces familières | Un curseur nommé Claude te sélectionne dans un cadre et te déplace. | detourage, plaque |
+| 48 | Le curseur de Claude | Interfaces familières | Un curseur nommé Claude te sélectionne dans un cadre et te déplace. | detourage, plaque |
 | 49 | Commentaire Instagram | Interfaces familières | Ton mot-clé se tape dans un vrai champ de commentaire, puis part. | avatar |
 | 50 | Note vocale | Interfaces familières | Une note vocale de messagerie avec la vraie forme d'onde de ta voix. | onde, avatar |
 | 51 | Notification iPhone | Interfaces familières | Une vraie notification iPhone tombe du haut de l'écran. | aucune |

@@ -473,7 +473,7 @@
   {
    "n": 48,
    "slug": "curseur-claude",
-   "nom": "Glisser-déposer",
+   "nom": "Le curseur de Claude",
    "famille": "Interfaces familières",
    "voit": "Un curseur nommé Claude te sélectionne dans un cadre et te déplace.",
    "origine": "bloc officiel adapté",
