@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 76 · Avant, après (bibliothèque d'effets Monteur IA).
+  Inspiré des blocs officiels HyperFrames « grade-split-reveal » et « comparison-split »
+  (Apache-2.0) : la même image deux fois, brute à gauche et retouchée à droite ; une ligne balaie
+  l'écran puis s'arrête au milieu, étiquettes « AVANT » et « APRÈS » au-dessus.
+  Réglages : les deux réglages d'image (filtres), le trajet de la ligne.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { position: absolute; inset: 0; transform-origin: 480px 640px; }
+  #cam { filter: saturate(0.55) contrast(0.85) brightness(1.08); }
+  #apres { position: absolute; inset: 0; clip-path: inset(0 0 0 100%); filter: saturate(1.4) contrast(1.15) brightness(1.02) sepia(0.08); }
+  #trait { position: absolute; top: 0; left: 0; width: 6px; height: 1920px; margin-left: -3px; background: #fff; box-shadow: 0 0 16px rgba(0, 0, 0, 0.4); }
+  #trait i { position: absolute; left: 50%; top: 1100px; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; background: #fff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
+  .etiquette { position: absolute; top: 220px; padding: 12px 26px; border-radius: 14px; font: 800 44px/1 var(--brand-font-body); opacity: 0; }
+  #e1 { left: 110px; background: rgba(0, 0, 0, 0.55); color: #fff; }
+  #e2 { right: 110px; background: var(--brand-accent); color: var(--brand-contrast); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e76" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="v" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div>
+  <div id="apres" class="clip" data-start="0" data-duration="5.2" data-track-index="2">
+    <video id="va" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="1"></video>
+  </div>
+  <div id="trait" class="clip" data-start="0" data-duration="5.2" data-track-index="3"><i></i></div>
+  <div id="e1" class="etiquette clip" data-start="0" data-duration="5.2" data-track-index="4">AVANT</div>
+  <div id="e2" class="etiquette clip" data-start="0" data-duration="5.2" data-track-index="5">APRÈS</div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const tl = gsap.timeline({ paused: true });
+  // graine fixe : le « hasard » est le même à chaque rendu
+  let graine = 0x1234567;
+  const alea = () => (graine = (graine * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const pose = (x, t, d, e) => { tl.to("#apres", { clipPath: `inset(0 0 0 ${x}px)`, duration: d, ease: e }, t); tl.to("#trait", { x, duration: d, ease: e }, t); };
+  tl.set("#trait", { x: 1080 }, 0);
+  pose(0, 0.6, 1.1, "power2.inOut");
+  pose(540, 1.8, 0.8, "power3.out");
+  tl.to(".etiquette", { opacity: 1, duration: 0.3 }, 2.3);
+  window.__timelines["e76"] = tl;
+</script>
+</body>
+</html>

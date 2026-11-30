@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 45 · Reflet (bibliothèque d'effets Monteur IA).
+  Inspiré du bloc officiel HyperFrames « shimmer-sweep » (Apache-2.0) : un titre arrive, puis un
+  reflet de lumière glisse sur ses lettres comme sur du métal. Le reflet est une copie du titre
+  remplie d'un dégradé (background-clip: text) dont on fait glisser la position.
+  Réglages : TITRE, instants des reflets.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { position: absolute; inset: 0; transform-origin: 480px 640px; }
+  .titre { position: absolute; left: 0; width: 1080px; top: 255px; text-align: center; white-space: nowrap;
+    font-family: var(--brand-font-captions); font-size: 172px; line-height: 1.05; }
+  #base { color: var(--brand-accent); -webkit-text-stroke: 8px var(--brand-stroke); paint-order: stroke fill; opacity: 0; }
+  #brille { color: transparent; -webkit-background-clip: text; background-clip: text; opacity: 0;
+    background-image: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.95) 48%, rgba(255, 255, 255, 0.95) 52%, transparent 62%);
+    background-size: 280% 100%; background-repeat: no-repeat; background-position: 130% 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e45" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="v" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div>
+  <div id="base" class="titre clip" data-start="0" data-duration="5.2" data-track-index="2">CLAUDE</div>
+  <div id="brille" class="titre clip" data-start="0" data-duration="5.2" data-track-index="3">CLAUDE</div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const tl = gsap.timeline({ paused: true });
+  // graine fixe : le « hasard » est le même à chaque rendu
+  let graine = 0x1234567;
+  const alea = () => (graine = (graine * 1664525 + 1013904223) >>> 0) / 4294967296;
+  tl.fromTo("#base", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 1.15);
+  tl.set("#brille", { opacity: 1 }, 1.15);
+  [1.6, 3.5].forEach((t) => tl.fromTo("#brille", { backgroundPosition: "130% 0" }, { backgroundPosition: "-30% 0", duration: 0.75, ease: "power2.inOut", immediateRender: false }, t));
+  window.__timelines["e45"] = tl;
+</script>
+</body>
+</html>

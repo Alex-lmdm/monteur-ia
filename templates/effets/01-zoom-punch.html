@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 1 · Zoom punch (bibliothèque d'effets Monteur IA).
+  Un zoom sec sur le visage, pile sur le mot fort, puis retour au plan large sur l'idée suivante.
+  Le zoom se pose sur un conteneur, jamais sur la <video> (le moteur impose son cadrage aux vidéos).
+  Réglages : CENTRE (le visage), les mots qui déclenchent et la force de chaque zoom.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { position: absolute; inset: 0; transform-origin: 480px 640px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e01" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="v" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const tl = gsap.timeline({ paused: true });
+  const punch = (t, s) => tl.to("#cam", { scale: s, duration: 0.09, ease: "power4.out" }, t);
+  punch(1.24, 1.28);  // « Claude »
+  punch(2.0, 1);      // « Mac » : retour au large
+  punch(3.4, 1.45);   // « Claude Code » : plus fort
+  punch(4.65, 1);
+  window.__timelines["e01"] = tl;
+</script>
+</body>
+</html>

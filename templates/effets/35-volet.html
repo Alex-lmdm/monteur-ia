@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 35 · Volet coloré (bibliothèque d'effets Monteur IA).
+  Inspiré du bloc officiel HyperFrames « directional-wipe » (Apache-2.0) : deux aplats (la couleur
+  d'accent puis la couleur de fond de la marque) balaient l'écran de gauche à droite, la coupe passe
+  dessous, puis ils repartent par la droite sur le plan suivant.
+  Réglages : COUPE, sens, couleurs.
+  Plan A (large) au-dessus, plan B (le même passage en plan serré) dessous : la transition retire A
+  sur le mot COUPE et la parole continue. Sur un vrai montage, B est le plan suivant.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .plan { position: absolute; inset: 0; overflow: hidden; }
+  .serre { position: absolute; inset: 0; transform: scale(1.55); transform-origin: 470px 600px; }
+  .volet { position: absolute; inset: 0; transform: scaleX(0); }
+  #v1 { background: var(--brand-accent); }
+  #v2 { background: var(--brand-bg); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e35" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="planB" class="plan"><div class="serre">
+    <video id="vB" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div></div>
+  <div id="planA" class="plan clip" data-start="0" data-duration="2.64" data-track-index="5">
+    <video id="vA" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="2.64" data-track-index="1"></video>
+  </div>
+  <div id="v1" class="volet clip" data-start="0" data-duration="5.2" data-track-index="8"></div>
+  <div id="v2" class="volet clip" data-start="0" data-duration="5.2" data-track-index="9"></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const COUPE = 2.62;
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#v1", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.28, ease: "power3.in" }, COUPE - 0.34);
+  tl.fromTo("#v2", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.26, ease: "power3.in" }, COUPE - 0.26);
+  tl.set(["#v1"], { transformOrigin: "100% 50%" }, COUPE);
+  tl.set(["#v2"], { transformOrigin: "100% 50%" }, COUPE);
+  tl.to("#v2", { scaleX: 0, duration: 0.3, ease: "power3.out" }, COUPE + 0.02);
+  tl.to("#v1", { scaleX: 0, duration: 0.3, ease: "power3.out" }, COUPE + 0.1);
+  window.__timelines["e35"] = tl;
+</script>
+</body>
+</html>

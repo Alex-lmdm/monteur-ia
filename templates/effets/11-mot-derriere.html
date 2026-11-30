@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 11 · Mot derrière toi (bibliothèque d'effets Monteur IA).
+  Un mot géant apparaît derrière la tête : vidéo d'origine en fond, le mot par-dessus, puis la
+  personne détourée (hyperframes remove-background) posée devant le mot. Un mot par idée, calé sur
+  le moment où il est dit (ici « Claude » puis « Code »).
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #sujet { position: absolute; inset: 0; background: transparent; }
+  .mot { position: absolute; left: 0; width: 1080px; top: 455px; text-align: center;
+    font-family: var(--brand-font-captions); font-size: 178px; line-height: 1; letter-spacing: -0.01em;
+    color: var(--brand-accent); -webkit-text-stroke: 6px var(--brand-stroke); paint-order: stroke fill;
+    opacity: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e11" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <video id="fond" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  <div id="mot1" class="mot clip" data-start="0" data-duration="5.2" data-track-index="1">CLAUDE</div>
+  <div id="mot2" class="mot clip" data-start="0" data-duration="5.2" data-track-index="2">CODE</div>
+  <div id="sujet">
+    <video id="tete" class="plein" src="../assets/temoin-detoure.webm" muted playsinline data-start="0" data-duration="5.2" data-track-index="3"></video>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#mot1", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 1.2);
+  tl.to("#mot1", { opacity: 0, scale: 0.92, duration: 0.18, ease: "power2.in" }, 3.4);
+  tl.fromTo("#mot2", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 3.6);
+  tl.to("#mot2", { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.85);
+  window.__timelines["e11"] = tl;
+</script>
+</body>
+</html>

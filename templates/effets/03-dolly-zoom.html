@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 3 · Dolly zoom (bibliothèque d'effets Monteur IA).
+  Le décor fonce vers la personne pendant qu'elle garde sa taille : le décor est une plaque fixe
+  (la pièce sans la personne, tools/effets.py preparer) qu'on agrandit autour de la tête ; la personne
+  détourée (hyperframes remove-background) reste posée devant, à l'identique.
+  Réglages : DEBUT, DUREE, FORCE (agrandissement final du décor), centre = la tête.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #decor { position: absolute; inset: 0; transform-origin: 480px 560px; }
+  #sujet { position: absolute; inset: 0; background: transparent; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e03" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="decor">
+    <img id="plaque" class="clip plein" src="../assets/temoin-plaque.jpg" alt="" data-start="0" data-duration="5.2" data-track-index="0">
+  </div>
+  <div id="sujet">
+    <video id="tete" class="plein" src="../assets/temoin-detoure.webm" muted playsinline data-start="0" data-duration="5.2" data-track-index="1"></video>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const DEBUT = 1.0, DUREE = 2.4, FORCE = 1.75;
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#decor", { scale: 1 }, { scale: FORCE, duration: DUREE, ease: "power2.inOut" }, DEBUT);
+  window.__timelines["e03"] = tl;
+</script>
+</body>
+</html>

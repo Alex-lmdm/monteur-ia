@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 6 · Secousse d'impact (bibliothèque d'effets Monteur IA).
+  L'image tremble fort une fraction de seconde sur le mot qui frappe, avec un petit coup de zoom,
+  puis se calme. Secousse amortie, calculée d'avance (aucun hasard au rendu).
+  Réglages : les instants d'impact, FORCE (px), DUREE de la secousse.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { position: absolute; inset: 0; transform-origin: 480px 640px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e06" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="v" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const FORCE = 34, DUREE = 0.45, PAS = 1 / 30;
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#cam", { scale: 1.06 }, 0);
+  function impact(t0, seed) {
+    tl.to("#cam", { scale: 1.16, duration: 0.05, ease: "power2.out" }, t0);
+    tl.to("#cam", { scale: 1.06, duration: 0.4, ease: "power2.out" }, t0 + 0.05);
+    for (let i = 1, t = PAS; t <= DUREE; i++, t += PAS) {
+      const amort = Math.pow(1 - t / DUREE, 1.6);
+      tl.to("#cam", {
+        x: FORCE * amort * Math.sin(i * 2.9 + seed),
+        y: FORCE * 0.8 * amort * Math.cos(i * 3.7 + seed * 2),
+        rotation: 1.4 * amort * Math.sin(i * 2.3 + seed * 3),
+        duration: PAS, ease: "none",
+      }, t0 + t - PAS);
+    }
+    tl.to("#cam", { x: 0, y: 0, rotation: 0, duration: PAS, ease: "none" }, t0 + DUREE);
+  }
+  impact(1.26, 1);  // « Claude »
+  impact(3.64, 4);  // « Code »
+  window.__timelines["e06"] = tl;
+</script>
+</body>
+</html>

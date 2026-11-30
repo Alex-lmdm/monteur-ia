@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 29 · Trame de points (bibliothèque d'effets Monteur IA).
+  Inspiré du bloc officiel HyperFrames « halftone-dissolve » (Apache-2.0) : des points d'imprimerie
+  à la couleur de la marque grossissent en diagonale jusqu'à couvrir l'image, la coupe passe
+  dessous, puis ils rétrécissent sur le plan suivant.
+  Réglages : COUPE, PAS de la trame (px), sens de la vague.
+  Plan A (large) au-dessus, plan B (le même passage en plan serré) dessous : la transition retire A
+  sur le mot COUPE et la parole continue. Sur un vrai montage, B est le plan suivant.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .plan { position: absolute; inset: 0; overflow: hidden; }
+  .serre { position: absolute; inset: 0; transform: scale(1.55); transform-origin: 470px 600px; }
+  #trame { position: absolute; inset: 0; }
+  .pt { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%;
+    background: var(--brand-accent); transform: scale(0); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e29" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="planB" class="plan"><div class="serre">
+    <video id="vB" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div></div>
+  <div id="planA" class="plan clip" data-start="0" data-duration="2.64" data-track-index="5">
+    <video id="vA" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="2.64" data-track-index="1"></video>
+  </div>
+  <div id="trame" class="clip" data-start="0" data-duration="5.2" data-track-index="8"></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const COUPE = 2.62;
+  const tl = gsap.timeline({ paused: true });
+  const PAS = 54, COL = 21, LIG = 37, trame = document.getElementById("trame");
+  for (let j = 0; j < LIG; j++) for (let i = 0; i < COL; i++) {
+    const d = document.createElement("div");
+    d.className = "pt";
+    d.style.left = (i * PAS + (j % 2) * PAS / 2) + "px";
+    d.style.top = (j * PAS) + "px";
+    d.dataset.k = ((i / COL) + (j / LIG)) / 2;   // position le long de la diagonale
+    trame.appendChild(d);
+  }
+  gsap.utils.toArray(".pt").forEach((d) => {
+    const k = +d.dataset.k;
+    // vague d'aller : tout est couvert pile à la coupe ; vague de retour : le plan suivant apparaît en diagonale
+    tl.to(d, { scale: 1.22, duration: 0.2, ease: "power2.out" }, COUPE - 0.45 + k * 0.25);
+    tl.to(d, { scale: 0, duration: 0.2, ease: "power2.in" }, COUPE + k * 0.25);
+  });
+  window.__timelines["e29"] = tl;
+</script>
+</body>
+</html>

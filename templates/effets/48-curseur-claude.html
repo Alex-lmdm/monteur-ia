@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 48 · Curseur Claude (bibliothèque d'effets Monteur IA).
+  Inspiré du bloc officiel HyperFrames « agent-cursor » (Apache-2.0) : un curseur portant le nom
+  « Claude » arrive, sélectionne la personne dans un cadre de logiciel de montage (poignées,
+  dimensions), la fait glisser sur le côté puis la remet en place. La personne est détourée
+  (hyperframes remove-background) ; derrière elle, la plaque de la pièce vide (tools/effets.py preparer).
+  Réglages : NOM du curseur, CADRE (zone sélectionnée), DEPLACEMENT.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #sujet { position: absolute; inset: 0; background: transparent; }
+  #cadre { position: absolute; left: 230px; top: 420px; width: 600px; height: 1080px;
+    border: 5px solid var(--brand-accent); opacity: 0; }
+  .poignee { position: absolute; width: 32px; height: 32px; background: #fff;
+    border: 4px solid var(--brand-accent); transform: translate(-50%, -50%); }
+  #taille { position: absolute; left: -4px; top: -88px; padding: 10px 18px; border-radius: 8px;
+    background: var(--brand-accent); color: var(--brand-contrast);
+    font: 700 46px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.02em; white-space: nowrap; }
+  #curseur { position: absolute; left: 0; top: 0; width: 1px; height: 1px; }
+  #curseur svg { position: absolute; left: -4px; top: -4px; width: 96px; height: 136px;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35)); }
+  #nom { position: absolute; left: 78px; top: 118px; padding: 14px 28px; border-radius: 999px;
+    background: var(--brand-accent); color: var(--brand-contrast);
+    font: 700 54px/1 var(--brand-font-body); white-space: nowrap;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e48" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <img id="plaque" class="clip plein" src="../assets/temoin-plaque.jpg" alt="" data-start="0" data-duration="5.2" data-track-index="0">
+  <div id="sujet">
+    <video id="tete" class="plein" src="../assets/temoin-detoure.webm" muted playsinline data-start="0" data-duration="5.2" data-track-index="1"></video>
+  </div>
+  <div id="cadre" class="clip" data-start="0" data-duration="5.2" data-track-index="2">
+    <div class="poignee" style="left:0;top:0"></div><div class="poignee" style="left:50%;top:0"></div>
+    <div class="poignee" style="left:100%;top:0"></div><div class="poignee" style="left:100%;top:50%"></div>
+    <div class="poignee" style="left:100%;top:100%"></div><div class="poignee" style="left:50%;top:100%"></div>
+    <div class="poignee" style="left:0;top:100%"></div><div class="poignee" style="left:0;top:50%"></div>
+    <div id="taille">600 × 1080</div>
+  </div>
+  <div id="curseur" class="clip" data-start="0" data-duration="5.2" data-track-index="3">
+    <svg viewBox="0 0 31 44" aria-hidden="true">
+      <path d="M2 2 L2 34 L10 26.5 L15.5 39.5 L21.5 37 L16 24.5 L27 24.5 Z" fill="#fff" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>
+    </svg>
+    <div id="nom">Claude</div>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const DEPLACEMENT = -170;
+  const tl = gsap.timeline({ paused: true });
+  // le curseur arrive sur l'épaule, clique : le cadre de sélection apparaît
+  tl.fromTo("#curseur", { x: 1180, y: 1560, opacity: 1 }, { x: 640, y: 1020, duration: 0.75, ease: "power3.out" }, 0.2);
+  tl.to("#curseur", { scale: 0.86, duration: 0.07, ease: "power1.out" }, 0.98);
+  tl.to("#curseur", { scale: 1, duration: 0.12, ease: "power1.out" }, 1.05);
+  tl.fromTo("#cadre", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, 1.0);
+  // il fait glisser la personne sur le côté, puis la remet en place (un sélecteur par tween : piège du rendu)
+  const glisse = { duration: 0.9, ease: "power2.inOut" };
+  tl.to("#curseur", { x: 640 + DEPLACEMENT, ...glisse }, 1.4);
+  tl.to("#cadre", { x: DEPLACEMENT, ...glisse }, 1.4);
+  tl.to("#sujet", { x: DEPLACEMENT, ...glisse }, 1.4);
+  tl.to("#curseur", { x: 640, ...glisse }, 2.75);
+  tl.to("#cadre", { x: 0, ...glisse }, 2.75);
+  tl.to("#sujet", { x: 0, ...glisse }, 2.75);
+  tl.to("#cadre", { opacity: 0, duration: 0.2, ease: "power1.in" }, 3.95);
+  tl.to("#curseur", { x: 1180, y: 1700, duration: 0.7, ease: "power2.in" }, 4.2);
+  window.__timelines["e48"] = tl;
+</script>
+</body>
+</html>

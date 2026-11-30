@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 28 · Tache d'encre (bibliothèque d'effets Monteur IA).
+  Inspiré du bloc officiel HyperFrames « ink-bleed-reveal » (Apache-2.0) : des gouttes d'encre
+  tombent, se rejoignent (filtre « gooey » : flou + seuil) et recouvrent l'image, puis se
+  rétractent sur le plan suivant. Encre = la couleur de fond de la marque.
+  Réglages : COUPE, position et taille des gouttes.
+  Plan A (large) au-dessus, plan B (le même passage en plan serré) dessous : la transition retire A
+  sur le mot COUPE et la parole continue. Sur un vrai montage, B est le plan suivant.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .plan { position: absolute; inset: 0; overflow: hidden; }
+  .serre { position: absolute; inset: 0; transform: scale(1.55); transform-origin: 470px 600px; }
+  #encre { position: absolute; inset: 0; }
+  #encre svg { width: 1080px; height: 1920px; }
+  #encre circle { fill: var(--brand-bg); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="gooey" x="-10%" y="-10%" width="120%" height="120%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="28" result="f"/>
+    <feColorMatrix in="f" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 36 -16"/>
+  </filter>
+</svg>
+<div id="root" data-composition-id="e28" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="planB" class="plan"><div class="serre">
+    <video id="vB" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div></div>
+  <div id="planA" class="plan clip" data-start="0" data-duration="2.64" data-track-index="5">
+    <video id="vA" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="2.64" data-track-index="1"></video>
+  </div>
+  <div id="encre" class="clip" data-start="0" data-duration="5.2" data-track-index="8">
+    <svg viewBox="0 0 1080 1920"><g filter="url(#gooey)">
+      <circle class="g" cx="300" cy="520" r="0"/><circle class="g" cx="780" cy="420" r="0"/><circle class="g" cx="560" cy="980" r="0"/>
+      <circle class="g" cx="220" cy="1380" r="0"/><circle class="g" cx="850" cy="1500" r="0"/><circle class="g" cx="540" cy="1800" r="0"/>
+      <circle class="g" cx="120" cy="180" r="0"/><circle class="g" cx="980" cy="980" r="0"/>
+    </g></svg>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const COUPE = 2.62;
+  const tl = gsap.timeline({ paused: true });
+  const gouttes = gsap.utils.toArray("#encre circle");
+  const retards = [0, 0.09, 0.04, 0.13, 0.07, 0.16, 0.11, 0.05];
+  gouttes.forEach((c, i) => {
+    tl.fromTo(c, { attr: { r: 0 } }, { attr: { r: 760 }, duration: 0.55, ease: "power2.in" }, COUPE - 0.6 + retards[i]);
+    tl.to(c, { attr: { r: 0 }, duration: 0.4, ease: "power3.out" }, COUPE + 0.02 + retards[i] * 0.5);
+  });
+  window.__timelines["e28"] = tl;
+</script>
+</body>
+</html>

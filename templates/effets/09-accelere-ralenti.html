@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 9 · Accéléré ralenti (bibliothèque d'effets Monteur IA).
+  La vidéo accélère (×3) puis tombe au ralenti (×0,35) sur le moment fort, et reprend sa vitesse.
+  Le changement de vitesse se prépare en amont avec ffmpeg (trim + setpts par morceau, images
+  intermédiaires fondues au ralenti : tools/effets.py preparer), puis la vidéo obtenue se pose telle quelle.
+  Le son ne suit pas la rampe : à utiliser sur un passage sans parole ou sous de la musique.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { position: absolute; inset: 0; transform-origin: 480px 640px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e09" data-start="0" data-duration="5.0" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="v" class="plein" src="../assets/temoin-rampe.mp4" muted playsinline data-start="0" data-duration="5.0" data-track-index="0"></video>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const tl = gsap.timeline({ paused: true });
+  // un léger zoom accompagne le ralenti (2,0 à 3,4 s) pour le rendre lisible
+  tl.to("#cam", { scale: 1.12, duration: 1.4, ease: "sine.inOut" }, 2.0);
+  tl.to("#cam", { scale: 1, duration: 0.3, ease: "power2.out" }, 3.4);
+  window.__timelines["e09"] = tl;
+</script>
+</body>
+</html>

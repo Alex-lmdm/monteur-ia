@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 4 · Fond flou (bibliothèque d'effets Monteur IA).
+  Mise au point sur la personne : la pièce devient floue et un peu plus sombre, la personne reste
+  nette. Le flou se pose sur la plaque (la pièce sans la personne, tools/effets.py preparer), jamais sur la
+  vidéo entière : sinon la personne floue du décor déborde autour de la découpe.
+  Aller-retour : flou sur le mot fort, net à la fin (l'aperçu boucle sans saut).
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #decor { position: absolute; inset: 0; transform-origin: 50% 40%; }
+  #sujet { position: absolute; inset: 0; background: transparent; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e04" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="decor">
+    <img id="plaque" class="clip plein" src="../assets/temoin-plaque.jpg" alt="" data-start="0" data-duration="5.2" data-track-index="0">
+  </div>
+  <div id="sujet">
+    <video id="tete" class="plein" src="../assets/temoin-detoure.webm" muted playsinline data-start="0" data-duration="5.2" data-track-index="1"></video>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const tl = gsap.timeline({ paused: true });
+  const net = { filter: "blur(0px) brightness(1)", scale: 1 };
+  const flou = { filter: "blur(18px) brightness(0.82)", scale: 1.06 };
+  tl.fromTo("#decor", net, { ...flou, duration: 0.7, ease: "power2.inOut" }, 1.15);
+  tl.to("#decor", { ...net, duration: 0.7, ease: "power2.inOut" }, 4.2);
+  window.__timelines["e04"] = tl;
+</script>
+</body>
+</html>

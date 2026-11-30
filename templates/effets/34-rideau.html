@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 34 · Rideau (bibliothèque d'effets Monteur IA).
+  Inspiré du bloc officiel HyperFrames « curtain-reveal » (Apache-2.0) : deux rideaux de théâtre en
+  velours plissé s'écartent depuis le centre et se froncent sur les côtés pour dévoiler la personne,
+  puis se referment à la fin. Velours rouge : un objet réel, volontairement hors charte.
+  Réglages : OUVRE, FERME, couleur du velours.
+  Plan A (large) au-dessus, plan B (le même passage en plan serré) dessous : la transition retire A
+  sur le mot COUPE et la parole continue. Sur un vrai montage, B est le plan suivant.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .plan { position: absolute; inset: 0; overflow: hidden; }
+  .serre { position: absolute; inset: 0; transform: scale(1.55); transform-origin: 470px 600px; }
+  .rideau { position: absolute; top: 0; width: 560px; height: 1920px;
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.45)),
+      repeating-linear-gradient(90deg, #5c0a12 0 18px, #9b1824 38px, #c4283a 52px, #9b1824 66px, #5c0a12 86px);
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.6); }
+  #rG { left: -10px; transform-origin: 0 50%; }
+  #rD { right: -10px; transform-origin: 100% 50%; }
+  #lambrequin { position: absolute; left: 0; top: 0; width: 1080px; height: 170px;
+    background: repeating-linear-gradient(90deg, #6d0d17 0 30px, #b01f2f 60px, #6d0d17 90px);
+    border-bottom: 10px solid #d4a64a; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e34" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="planB" class="plan"><div class="serre">
+    <video id="vB" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div></div>
+  <div id="planA" class="plan clip" data-start="0" data-duration="5.2" data-track-index="5">
+    <video id="vA" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="1"></video>
+  </div>
+  <div id="rG" class="rideau clip" data-start="0" data-duration="5.2" data-track-index="8"></div>
+  <div id="rD" class="rideau clip" data-start="0" data-duration="5.2" data-track-index="9"></div>
+  <div id="lambrequin" class="clip" data-start="0" data-duration="5.2" data-track-index="10"></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const COUPE = 99;
+  const tl = gsap.timeline({ paused: true });
+  const OUVRE = 0.45, FERME = 4.35;
+  tl.fromTo("#rG", { scaleX: 1, skewY: 0 }, { scaleX: 0.16, skewY: 2, duration: 1.1, ease: "power2.inOut" }, OUVRE);
+  tl.fromTo("#rD", { scaleX: 1, skewY: 0 }, { scaleX: 0.16, skewY: -2, duration: 1.1, ease: "power2.inOut" }, OUVRE);
+  tl.to("#rG", { scaleX: 1, skewY: 0, duration: 0.8, ease: "power2.inOut" }, FERME);
+  tl.to("#rD", { scaleX: 1, skewY: 0, duration: 0.8, ease: "power2.inOut" }, FERME);
+  window.__timelines["e34"] = tl;
+</script>
+</body>
+</html>

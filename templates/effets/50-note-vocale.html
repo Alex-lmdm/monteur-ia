@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 50 · Note vocale (bibliothèque d'effets Monteur IA).
+  Inspiré du bloc officiel HyperFrames « chat-message » (Apache-2.0) : une note vocale de messagerie
+  avec la VRAIE forme d'onde de la voix (calculée avec ffmpeg sur la piste son, puis écrite dans la
+  page) ; les barres se remplissent pendant que la personne parle, le compteur avance.
+  Réglages : la piste (forme d'onde), la durée. Couleurs façon WhatsApp, volontairement hors charte.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { position: absolute; inset: 0; transform-origin: 480px 640px; }
+  #note { position: absolute; left: 110px; top: 240px; width: 860px; height: 170px; border-radius: 40px; background: #dcf8c6;
+    display: flex; align-items: center; gap: 24px; padding: 0 30px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; opacity: 0; }
+  #play { width: 0; height: 0; border-left: 46px solid #54656f; border-top: 28px solid transparent; border-bottom: 28px solid transparent; flex: none; margin-left: 10px; }
+  #onde { flex: 1; height: 110px; display: flex; align-items: center; gap: 5px; }
+  #onde i { flex: 1; border-radius: 4px; background: #b3c3b0; }
+  #onde i.lu { background: #2a8c6b; }
+  #compteur { font-size: 34px; color: #54656f; width: 92px; text-align: right; flex: none; }
+  .ava { width: 104px; height: 104px; border-radius: 50%; flex: none; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e50" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="v" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div>
+  <div id="note" class="clip" data-start="0" data-duration="5.2" data-track-index="2">
+    <div id="play"></div><div id="onde"></div><div id="compteur">0:00</div>
+    <img class="ava" src="../assets/logos/avatar.png" alt="">
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const tl = gsap.timeline({ paused: true });
+  // graine fixe : le « hasard » est le même à chaque rendu
+  let graine = 0x1234567;
+  const alea = () => (graine = (graine * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const BARRES = [0.393, 0.139, 0.15, 0.12, 0.752, 0.559, 0.538, 0.239, 0.492, 0.136, 0.273, 0.336, 0.778, 0.12, 0.221, 0.175, 0.436, 0.555, 0.12, 0.14, 0.273, 0.364, 0.131, 0.656, 0.315, 0.12, 0.608, 0.265, 0.13, 0.409, 0.512, 0.46, 1.0, 0.352, 0.593, 0.355, 0.206, 0.12, 0.82, 0.225, 0.325, 0.12, 0.425, 0.12, 0.12, 0.274], DUREE = DUREE_EFFET;
+  const onde = document.getElementById("onde"), compteur = document.getElementById("compteur");
+  const bs = BARRES.map((h) => { const i = document.createElement("i"); i.style.height = (h * 100) + "%"; onde.appendChild(i); return i; });
+  tl.fromTo("#note", { opacity: 0, scale: 0.75, transformOrigin: "100% 100%" }, { opacity: 1, scale: 1, duration: 0.14, ease: "power2.out" }, 0.05);
+  bs.forEach((b, k) => tl.set(b, { className: "lu" }, 0.2 + (k / bs.length) * (DUREE - 0.4)));
+  for (let s = 1; s <= 5; s++) tl.set(compteur, { textContent: "0:0" + s }, s - 0.2);
+  tl.set("#play", { borderLeftWidth: 0, width: 40, height: 56, borderTopWidth: 0, borderBottomWidth: 0,
+    background: "linear-gradient(90deg, #54656f 0 14px, transparent 14px 26px, #54656f 26px 40px)" }, 0.2);
+  window.__timelines["e50"] = tl;
+</script>
+</body>
+</html>

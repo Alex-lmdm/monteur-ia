@@ -142,6 +142,8 @@ demande explicite du moment. Si le client change d'avis, mets à jour `montage.p
 (après son OK sur la nouvelle formulation) puis `node ../scripts/sync.mjs`.
 Un style de sous-titres de la formation (« sous-titres style 12 », « les sous-titres Néon ») :
 `tools/sous_titres.py`, skill `motion-design`, `references/styles-sous-titres.md`, sur tout montage.
+Un effet de la formation (« effet 23 », « un dolly zoom ») : à sa demande, `tools/effets.py`, skill
+`motion-design`, `references/effets.md`.
 Hors réglages (sous-titres mot par mot, autre style…) : fabrique-le pour cette vidéo
 (`reel.config.json`), puis demande s'il le garde par défaut.
 

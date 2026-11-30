@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 66 · Course de barres (bibliothèque d'effets Monteur IA).
+  Inspiré du bloc officiel HyperFrames « bar-chart-race » (Apache-2.0) : des barres grandissent,
+  leurs valeurs défilent, et quand une barre en double une autre, les lignes échangent leur place.
+  Vrais logos. Données d'exemple. Réglages : SERIES (nom, logo, valeurs par étape), DUREE.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { position: absolute; inset: 0; transform-origin: 480px 640px; }
+  #course { position: absolute; left: 70px; top: 960px; width: 940px; padding: 36px 40px 40px; border-radius: 40px;
+    background: var(--brand-surface); color: var(--brand-text); font-family: var(--brand-font-body); box-shadow: 0 26px 54px rgba(0, 0, 0, 0.38); opacity: 0; }
+  #course h2 { font-size: 44px; margin-bottom: 26px; }
+  #lignes { position: relative; height: 330px; }
+  .ligne { position: absolute; left: 0; width: 100%; height: 96px; display: flex; align-items: center; gap: 18px; }
+  .ligne img { width: 72px; height: 72px; flex: none; border-radius: 16px; }
+  .barre { height: 72px; border-radius: 14px; background: var(--brand-accent); width: 0; }
+  .ligne.deux .barre { background: #d9d9d9; } .ligne.trois .barre { background: #8d8d92; }
+  .val { font: 800 44px/1 var(--brand-font-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e66" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="v" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div>
+  <div id="course" class="clip" data-start="0" data-duration="5.2" data-track-index="2"><h2>Abonnés gagnés en 2026</h2><div id="lignes"></div></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const tl = gsap.timeline({ paused: true });
+  // graine fixe : le « hasard » est le même à chaque rendu
+  let graine = 0x1234567;
+  const alea = () => (graine = (graine * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const SERIES = [["Instagram", "instagram.svg", [0, 400, 1500, 3800, 7600, 12400, 18900, 26800]],
+                  ["TikTok", null, [0, 900, 2600, 4700, 7100, 9600, 12100, 14300]],
+                  ["YouTube", null, [0, 200, 900, 1900, 3300, 5200, 7400, 9800]]];
+  const LOGOS = { TikTok: "tiktok-dark", YouTube: "youtube" };
+  const DEBUT = 0.6, PAS = 0.5, MAXL = 560, lignes = document.getElementById("lignes");
+  const fr = (n) => Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, "\u2009");
+  tl.fromTo("#course", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.15);
+  const els = SERIES.map(([nom, logo]) => {
+    const l = document.createElement("div"); l.className = "ligne";
+    l.innerHTML = `<img src="../assets/logos/${logo || LOGOS[nom] + ".svg"}" alt=""><div class="barre"></div><div class="val">0</div>`;
+    lignes.appendChild(l); return l;
+  });
+  const etapes = SERIES[0][2].length, max = Math.max(...SERIES.map((s) => s[2][etapes - 1]));
+  for (let e = 0; e < etapes; e++) {
+    const t = DEBUT + e * PAS;
+    const ordre = SERIES.map((s, i) => [s[2][e], i]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+    SERIES.forEach((s, i) => {
+      const el = els[i], rang = ordre.indexOf(i);
+      tl.to(el.querySelector(".barre"), { width: Math.max(8, (s[2][e] / max) * MAXL), duration: PAS, ease: "none" }, t);
+      tl.to(el, { y: rang * 112, duration: 0.3, ease: "power2.inOut" }, t);
+      tl.set(el, { className: "ligne " + ["un", "deux", "trois"][rang] }, t);
+      if (e > 0) for (let k = 1; k <= 6; k++) { const v = s[2][e - 1] + (s[2][e] - s[2][e - 1]) * (k / 6); tl.set(el.querySelector(".val"), { textContent: fr(v) }, t - PAS + k * PAS / 6); }
+    });
+  }
+  window.__timelines["e66"] = tl;
+</script>
+</body>
+</html>

@@ -55,10 +55,10 @@ const WIN = process.platform === "win32";
 const TAILLE_MAX_LIVREE = 10 * 1024 * 1024;   // aucun fichier livré n'est plus gros : un rush ne se hache pas
 
 // Jamais copiés depuis la nouvelle version : générés sur place, propres à un dossier, ou au chantier.
-const JAMAIS = [/^Accueil /, /^reels\//, /^youtube\//, /^stories\//, /^clones\//, /^\.reel-cloneur-venv\//, /^exports\//, /^assets\/video\//, /^REFONTE-APP\.md$/,
+const JAMAIS = [/^Accueil /, /^reels\//, /^youtube\//, /^stories\//, /^clones\//, /^\.reel-cloneur-venv\//, /^\.effets-venv\//, /^exports\//, /^assets\/video\//, /^REFONTE-APP\.md$/,
   /^(CLAUDE|AGENTS)\.md$/, /^brand\/(tokens|fonts)\.css$/, /^brand\/fonts\//, /^brand\.config\.json$/,
   /(^|\/)\.DS_Store$/, /^\.git$/, /^\.claude\/settings\.local\.json$/, /^\.sauvegarde-mise-a-jour-/];
-const ELAGUER = new Set(["node_modules", ".git", "reels", "exports", "clones", ".reel-cloneur-venv", "worktrees", ".thumbnails", ".hyperframes",
+const ELAGUER = new Set(["node_modules", ".git", "reels", "exports", "clones", ".reel-cloneur-venv", ".effets-venv", "worktrees", ".thumbnails", ".hyperframes",
   ".waveform-cache", ".transcode-cache"]);
 // Fusionnés à part : le modèle d'instructions (consignes des extensions) et le .gitignore.
 const A_PART = new Set(["templates/AGENT.md.tpl", ".gitignore"]);

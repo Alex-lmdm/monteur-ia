@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 55 · Conversation (bibliothèque d'effets Monteur IA).
+  Inspiré des blocs officiels HyperFrames « message-thread-reveal » et « typing-indicator »
+  (Apache-2.0) : des bulles de messages arrivent une à une, avec les trois petits points avant la
+  réponse, comme dans iMessage. Posé sur le buste.
+  Réglages : les messages (qui, texte, instant). Couleurs iMessage, volontairement hors charte.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { position: absolute; inset: 0; transform-origin: 480px 640px; }
+  #fil { position: absolute; left: 70px; top: 930px; width: 940px; padding: 34px; border-radius: 44px; background: #fff;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.35); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; display: flex; flex-direction: column; gap: 18px; opacity: 0; }
+  .b { max-width: 820px; padding: 22px 32px; border-radius: 40px; font-size: 42px; line-height: 1.28; display: none; }
+  .b.lui { background: #e9e9eb; color: #111; align-self: flex-start; }
+  .b.moi { background: #0a84ff; color: #fff; align-self: flex-end; }
+  .points { align-self: flex-start; background: #e9e9eb; border-radius: 40px; padding: 26px 30px; display: none; gap: 12px; }
+  .points i { width: 18px; height: 18px; border-radius: 50%; background: #8e8e93; display: inline-block; margin: 0 4px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e55" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="v" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div>
+  <div id="fil" class="clip" data-start="0" data-duration="5.2" data-track-index="2"></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const tl = gsap.timeline({ paused: true });
+  // graine fixe : le « hasard » est le même à chaque rendu
+  let graine = 0x1234567;
+  const alea = () => (graine = (graine * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const MESSAGES = [["lui", "Tu montes comment tes Reels ?", 0.45], ["moi", "Avec Claude Code 😎", 1.25], ["lui", "Envoie-moi le prompt !!", 3.55]];
+  const fil = document.getElementById("fil");
+  tl.fromTo(fil, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.15);
+  const pts = document.createElement("div"); pts.className = "points"; pts.innerHTML = "<i></i><i></i><i></i>";
+  MESSAGES.forEach(([qui, txt, t], i) => {
+    const b = document.createElement("div"); b.className = "b " + qui; b.textContent = txt;
+    if (i === 2) fil.appendChild(pts);
+    fil.appendChild(b);
+    if (i === 2) {
+      tl.set(pts, { display: "flex" }, 2.4);
+      [0, 1, 2].forEach((k) => { for (let c = 0; c < 3; c++) tl.fromTo(pts.children[k], { y: 0 }, { y: -10, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 2.45 + c * 0.38 + k * 0.12); });
+      tl.set(pts, { display: "none" }, t);
+    }
+    tl.set(b, { display: "block" }, t);
+    tl.fromTo(b, { scale: 0.75, transformOrigin: qui === "moi" ? "100% 100%" : "0% 100%" }, { scale: 1, duration: 0.14, ease: "power2.out", immediateRender: false }, t);
+  });
+  window.__timelines["e55"] = tl;
+</script>
+</body>
+</html>

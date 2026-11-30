@@ -1,0 +1,792 @@
+{
+ "_comment": "Bibliothèque d'effets de Monteur IA (galerie de la formation, module Templates). Modèles : templates/effets/NN-slug.html. Pose : tools/effets.py. Fiche de l'IA : skill motion-design, references/effets.md. Généré par la galerie d'effets (outils/vers_produit.py) : ne pas éditer.",
+ "familles": [
+  "Caméra",
+  "Toi, détouré",
+  "Transitions",
+  "Textes et titres",
+  "Interfaces familières",
+  "Chiffres",
+  "Looks",
+  "Annotations"
+ ],
+ "effets": [
+  {
+   "n": 1,
+   "slug": "zoom-punch",
+   "nom": "Zoom punch",
+   "famille": "Caméra",
+   "voit": "Un zoom sec sur ton visage, pile sur le mot fort.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 2,
+   "slug": "zoom-lent",
+   "nom": "Zoom lent",
+   "famille": "Caméra",
+   "voit": "La caméra s'approche doucement de toi pendant toute la phrase.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 3,
+   "slug": "dolly-zoom",
+   "nom": "Dolly zoom",
+   "famille": "Caméra",
+   "voit": "Le décor fonce vers toi pendant que tu gardes ta taille, effet vertige de cinéma.",
+   "origine": "bloc officiel adapté",
+   "prepa": [
+    "detourage",
+    "plaque"
+   ]
+  },
+  {
+   "n": 4,
+   "slug": "fond-flou",
+   "nom": "Fond flou",
+   "famille": "Caméra",
+   "voit": "La pièce devient floue, toi tu restes net, comme une mise au point.",
+   "origine": "bloc officiel adapté",
+   "prepa": [
+    "detourage",
+    "plaque"
+   ]
+  },
+  {
+   "n": 5,
+   "slug": "camera-epaule",
+   "nom": "Caméra à l'épaule",
+   "famille": "Caméra",
+   "voit": "Une légère secousse de caméra tenue à la main, qui donne vie au plan.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 6,
+   "slug": "secousse-impact",
+   "nom": "Secousse d'impact",
+   "famille": "Caméra",
+   "voit": "L'image tremble fort une fraction de seconde, sur le mot qui frappe.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 7,
+   "slug": "whip-pan",
+   "nom": "Balayage rapide",
+   "famille": "Caméra",
+   "voit": "L'image part sur le côté dans un flou de vitesse, et le plan suivant arrive.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 8,
+   "slug": "arret-sur-image",
+   "nom": "Arrêt sur image",
+   "famille": "Caméra",
+   "voit": "L'image se fige avec un flash, du scotch et un bord papier, puis repart.",
+   "origine": "bloc officiel adapté",
+   "prepa": [
+    "arret"
+   ]
+  },
+  {
+   "n": 9,
+   "slug": "accelere-ralenti",
+   "nom": "Accéléré ralenti",
+   "famille": "Caméra",
+   "voit": "La vidéo accélère puis ralentit d'un coup sur le moment fort.",
+   "origine": "bloc officiel adapté",
+   "prepa": [
+    "rampe"
+   ]
+  },
+  {
+   "n": 10,
+   "slug": "ecran-filme",
+   "nom": "Écran filmé",
+   "famille": "Caméra",
+   "voit": "Ta vidéo devient l'image d'un écran filmé de biais, avec ses pixels.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 11,
+   "slug": "mot-derriere",
+   "nom": "Mot derrière toi",
+   "famille": "Toi, détouré",
+   "voit": "Un mot géant apparaît derrière ta tête, toi devant.",
+   "origine": "bloc officiel adapté",
+   "prepa": [
+    "detourage"
+   ]
+  },
+  {
+   "n": 12,
+   "slug": "anneau-texte",
+   "nom": "Anneau de texte",
+   "famille": "Toi, détouré",
+   "voit": "Un texte tourne autour de ta tête, il passe derrière puis devant.",
+   "origine": "recette maison",
+   "prepa": [
+    "detourage",
+    "suivi"
+   ]
+  },
+  {
+   "n": 13,
+   "slug": "cadran",
+   "nom": "Cadran",
+   "famille": "Toi, détouré",
+   "voit": "Un cadran d'horloge imprimé tourne derrière ta tête, les heures défilent.",
+   "origine": "recette maison",
+   "prepa": [
+    "detourage"
+   ]
+  },
+  {
+   "n": 14,
+   "slug": "clones",
+   "nom": "Clones",
+   "famille": "Toi, détouré",
+   "voit": "Tu apparais cinq fois côte à côte, tous en train de parler.",
+   "origine": "recette maison",
+   "prepa": [
+    "detourage",
+    "plaque"
+   ]
+  },
+  {
+   "n": 15,
+   "slug": "cartes-sur-la-tete",
+   "nom": "Cartes sur la tête",
+   "famille": "Toi, détouré",
+   "voit": "Des étiquettes s'empilent au-dessus de ta tête et suivent tes mouvements.",
+   "origine": "bloc officiel adapté",
+   "prepa": [
+    "detourage",
+    "suivi"
+   ]
+  },
+  {
+   "n": 16,
+   "slug": "contour-lumineux",
+   "nom": "Contour lumineux",
+   "famille": "Toi, détouré",
+   "voit": "Un trait de lumière à ta couleur dessine ta silhouette.",
+   "origine": "recette maison",
+   "prepa": [
+    "detourage"
+   ]
+  },
+  {
+   "n": 17,
+   "slug": "sortie-du-cadre",
+   "nom": "Sortie du cadre",
+   "famille": "Toi, détouré",
+   "voit": "Ta vidéo dans un cadre arrondi, et ta tête qui dépasse par-dessus le bord.",
+   "origine": "recette maison",
+   "prepa": [
+    "detourage"
+   ]
+  },
+  {
+   "n": 18,
+   "slug": "poussiere",
+   "nom": "Poussière",
+   "famille": "Toi, détouré",
+   "voit": "Tu pars en poussière, emporté par le vent, et la pièce reste vide.",
+   "origine": "recette maison",
+   "prepa": [
+    "detourage",
+    "plaque",
+    "poussiere"
+   ]
+  },
+  {
+   "n": 19,
+   "slug": "decor-remplace",
+   "nom": "Décor remplacé",
+   "famille": "Toi, détouré",
+   "voit": "Ta pièce disparaît, tu te retrouves sur le fond de ta marque.",
+   "origine": "recette maison",
+   "prepa": [
+    "detourage"
+   ]
+  },
+  {
+   "n": 20,
+   "slug": "calques-eclates",
+   "nom": "Calques éclatés",
+   "famille": "Toi, détouré",
+   "voit": "L'image se sépare en couches en 3D : le décor, toi, le texte.",
+   "origine": "bloc officiel adapté",
+   "prepa": [
+    "detourage",
+    "plaque"
+   ]
+  },
+  {
+   "n": 21,
+   "slug": "page-dechiree",
+   "nom": "Page déchirée",
+   "famille": "Transitions",
+   "voit": "L'image se déchire comme du papier et laisse voir le plan suivant.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 22,
+   "slug": "coup-de-sabre",
+   "nom": "Coup de sabre",
+   "famille": "Transitions",
+   "voit": "Un trait blanc coupe l'image, les deux moitiés glissent, tu continues à parler.",
+   "origine": "recette maison",
+   "prepa": []
+  },
+  {
+   "n": 23,
+   "slug": "plongee-lettre",
+   "nom": "Plongée dans une lettre",
+   "famille": "Transitions",
+   "voit": "On plonge dans une lettre géante pour arriver au plan suivant.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 24,
+   "slug": "flash-blanc",
+   "nom": "Flash blanc",
+   "famille": "Transitions",
+   "voit": "Un éclair blanc d'appareil photo fait passer au plan suivant.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 25,
+   "slug": "glitch",
+   "nom": "Glitch",
+   "famille": "Transitions",
+   "voit": "L'image se brouille en pixels et en couleurs décalées, puis change.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 26,
+   "slug": "fuite-de-lumiere",
+   "nom": "Fuite de lumière",
+   "famille": "Transitions",
+   "voit": "Une lueur orangée de pellicule traverse l'image.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 27,
+   "slug": "iris",
+   "nom": "Iris",
+   "famille": "Transitions",
+   "voit": "Un cercle s'ouvre depuis un point et révèle le plan suivant.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 28,
+   "slug": "encre",
+   "nom": "Tache d'encre",
+   "famille": "Transitions",
+   "voit": "De l'encre se répand sur l'image et la recouvre.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 29,
+   "slug": "trame-de-points",
+   "nom": "Trame de points",
+   "famille": "Transitions",
+   "voit": "Des points d'imprimerie à ta couleur grossissent et font passer au plan suivant.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 30,
+   "slug": "pixels",
+   "nom": "Pixels",
+   "famille": "Transitions",
+   "voit": "L'image se découpe en carrés qui disparaissent un à un.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 31,
+   "slug": "gribouillis",
+   "nom": "Gribouillis",
+   "famille": "Transitions",
+   "voit": "Des traits de feutre recouvrent l'écran, puis s'effacent sur le plan suivant.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 32,
+   "slug": "mur-de-mots",
+   "nom": "Mur de mots",
+   "famille": "Transitions",
+   "voit": "Un mur du même mot répété couvre l'écran, s'inverse, puis s'efface.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 33,
+   "slug": "zoom-traversant",
+   "nom": "Zoom traversant",
+   "famille": "Transitions",
+   "voit": "La caméra fonce dans l'image avec un flou de vitesse et ressort sur le plan suivant.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 34,
+   "slug": "rideau",
+   "nom": "Rideau",
+   "famille": "Transitions",
+   "voit": "Deux rideaux de théâtre s'ouvrent sur toi.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 35,
+   "slug": "volet",
+   "nom": "Volet coloré",
+   "famille": "Transitions",
+   "voit": "Un aplat à ta couleur balaie l'écran et emporte le plan.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 36,
+   "slug": "ecrit-a-la-main",
+   "nom": "Écrit à la main",
+   "famille": "Textes et titres",
+   "voit": "Un mot s'écrit à la main, trait par trait, comme au feutre.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 37,
+   "slug": "machine-a-ecrire",
+   "nom": "Machine à écrire",
+   "famille": "Textes et titres",
+   "voit": "Le texte se tape lettre par lettre avec un curseur qui clignote.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 38,
+   "slug": "mot-qui-claque",
+   "nom": "Mot qui claque",
+   "famille": "Textes et titres",
+   "voit": "Un seul mot géant tombe sur l'écran et le fait trembler.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 39,
+   "slug": "lettres-explosees",
+   "nom": "Lettres explosées",
+   "famille": "Textes et titres",
+   "voit": "Les lettres flottent en désordre, puis se recollent d'un coup.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 40,
+   "slug": "decodage",
+   "nom": "Décodage",
+   "famille": "Textes et titres",
+   "voit": "Des caractères défilent façon hacker avant de former le mot.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 41,
+   "slug": "tableau-des-departs",
+   "nom": "Tableau des départs",
+   "famille": "Textes et titres",
+   "voit": "Les lettres tournent comme sur un panneau de gare avant de s'arrêter.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 42,
+   "slug": "surligneur",
+   "nom": "Surligneur",
+   "famille": "Textes et titres",
+   "voit": "Un coup de surligneur à ta couleur passe sur le mot important.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 43,
+   "slug": "barre-remplace",
+   "nom": "Barré, remplacé",
+   "famille": "Textes et titres",
+   "voit": "Un mot se fait barrer, puis le bon mot le remplace.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 44,
+   "slug": "mot-qui-change",
+   "nom": "Mot qui change",
+   "famille": "Textes et titres",
+   "voit": "Dans une phrase fixe, un mot défile entre plusieurs choix et s'arrête sur le bon.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 45,
+   "slug": "reflet",
+   "nom": "Reflet",
+   "famille": "Textes et titres",
+   "voit": "Un reflet de lumière glisse sur le titre, comme sur du métal.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 46,
+   "slug": "video-dans-le-texte",
+   "nom": "Vidéo dans le texte",
+   "famille": "Textes et titres",
+   "voit": "Un mot géant découpé dans ta vidéo : on te voit à travers les lettres.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 47,
+   "slug": "texte-inverse",
+   "nom": "Texte qui s'inverse",
+   "famille": "Textes et titres",
+   "voit": "Le texte passe du blanc au noir selon ce qu'il recouvre, toujours lisible.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 48,
+   "slug": "curseur-claude",
+   "nom": "Curseur Claude",
+   "famille": "Interfaces familières",
+   "voit": "Un curseur nommé Claude te sélectionne dans un cadre et te déplace.",
+   "origine": "bloc officiel adapté",
+   "prepa": [
+    "detourage",
+    "plaque"
+   ]
+  },
+  {
+   "n": 49,
+   "slug": "commentaire",
+   "nom": "Commentaire qui tombe",
+   "famille": "Interfaces familières",
+   "voit": "Ton mot-clé se tape dans un vrai champ de commentaire, puis part.",
+   "origine": "bloc officiel adapté",
+   "prepa": [
+    "avatar"
+   ]
+  },
+  {
+   "n": 50,
+   "slug": "note-vocale",
+   "nom": "Note vocale",
+   "famille": "Interfaces familières",
+   "voit": "Une note vocale de messagerie avec la vraie forme d'onde de ta voix.",
+   "origine": "bloc officiel adapté",
+   "prepa": [
+    "onde",
+    "avatar"
+   ]
+  },
+  {
+   "n": 51,
+   "slug": "notification-iphone",
+   "nom": "Notification iPhone",
+   "famille": "Interfaces familières",
+   "voit": "Une vraie notification iPhone tombe du haut de l'écran.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 52,
+   "slug": "echange-chatgpt",
+   "nom": "Échange ChatGPT",
+   "famille": "Interfaces familières",
+   "voit": "Une question se tape dans ChatGPT et la réponse s'écrit.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 53,
+   "slug": "echange-claude",
+   "nom": "Échange Claude",
+   "famille": "Interfaces familières",
+   "voit": "Une demande se tape dans Claude, qui réfléchit puis répond.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 54,
+   "slug": "clavier-qui-devine",
+   "nom": "Clavier qui devine",
+   "famille": "Interfaces familières",
+   "voit": "Un clavier d'iPhone tape le mot et propose trois suggestions.",
+   "origine": "recette maison",
+   "prepa": []
+  },
+  {
+   "n": 55,
+   "slug": "conversation",
+   "nom": "Conversation",
+   "famille": "Interfaces familières",
+   "voit": "Des bulles de messages arrivent une à une, avec les trois petits points.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 56,
+   "slug": "app-notes",
+   "nom": "App Notes",
+   "famille": "Interfaces familières",
+   "voit": "Une note se tape dans l'app Notes, ligne par ligne.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 57,
+   "slug": "abonne-toi",
+   "nom": "Bouton S'abonner",
+   "famille": "Interfaces familières",
+   "voit": "Ta carte de profil Instagram avec le bouton S'abonner qui se fait cliquer.",
+   "origine": "bloc officiel",
+   "prepa": [
+    "avatar"
+   ]
+  },
+  {
+   "n": 58,
+   "slug": "post-x",
+   "nom": "Post X",
+   "famille": "Interfaces familières",
+   "voit": "Un post X s'affiche avec ses likes qui montent.",
+   "origine": "bloc officiel",
+   "prepa": [
+    "avatar"
+   ]
+  },
+  {
+   "n": 59,
+   "slug": "pile-de-notifications",
+   "nom": "Pluie de notifications",
+   "famille": "Interfaces familières",
+   "voit": "Des notifications tombent les unes après les autres et s'empilent.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 60,
+   "slug": "gros-curseur",
+   "nom": "Gros curseur",
+   "famille": "Interfaces familières",
+   "voit": "Une flèche de souris géante arrive et clique sur un bouton.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 61,
+   "slug": "note-etoiles",
+   "nom": "Note 5 étoiles",
+   "famille": "Interfaces familières",
+   "voit": "Cinq étoiles se remplissent et la note s'affiche.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 62,
+   "slug": "compteur",
+   "nom": "Compteur",
+   "famille": "Chiffres",
+   "voit": "Un grand chiffre qui monte jusqu'à sa valeur et se pose.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 63,
+   "slug": "compteur-argent",
+   "nom": "Compteur d'argent",
+   "famille": "Chiffres",
+   "voit": "Un montant qui grimpe de 0 à sa valeur, éclat vert et billets qui volent.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 64,
+   "slug": "billet-de-banque",
+   "nom": "Billet de banque",
+   "famille": "Chiffres",
+   "voit": "Ton portrait gravé sur un billet, avec ton vrai chiffre dessus.",
+   "origine": "recette maison",
+   "prepa": [
+    "detourage",
+    "gravure"
+   ]
+  },
+  {
+   "n": 65,
+   "slug": "mur-de-publications",
+   "nom": "Mur de publications",
+   "famille": "Chiffres",
+   "voit": "Une case par jour, qui s'allume à chaque jour où tu as publié.",
+   "origine": "recette maison",
+   "prepa": []
+  },
+  {
+   "n": 66,
+   "slug": "course-de-barres",
+   "nom": "Course de barres",
+   "famille": "Chiffres",
+   "voit": "Des barres qui grandissent et se doublent, comme une course.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 67,
+   "slug": "courbe",
+   "nom": "Courbe qui monte",
+   "famille": "Chiffres",
+   "voit": "Une courbe se trace avec ses valeurs qui s'affichent au passage.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 68,
+   "slug": "jauge",
+   "nom": "Jauge",
+   "famille": "Chiffres",
+   "voit": "Un anneau se remplit jusqu'au pourcentage, le chiffre au centre.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 69,
+   "slug": "barre-de-progression",
+   "nom": "Barre de progression",
+   "famille": "Chiffres",
+   "voit": "Un gros chiffre qui compte et une barre qui se remplit dessous.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 70,
+   "slug": "case-de-manga",
+   "nom": "Case de manga",
+   "famille": "Looks",
+   "voit": "Ton visage en encre noire et blanche, avec des lignes de vitesse autour.",
+   "origine": "recette maison",
+   "prepa": []
+  },
+  {
+   "n": 71,
+   "slug": "une-de-journal",
+   "nom": "Une de journal",
+   "famille": "Looks",
+   "voit": "Tu fais la une d'un journal, ta photo imprimée en points.",
+   "origine": "recette maison",
+   "prepa": [
+    "trame"
+   ]
+  },
+  {
+   "n": 72,
+   "slug": "toi-en-code",
+   "nom": "Toi en code",
+   "famille": "Looks",
+   "voit": "Ton image se fait en caractères de code, façon Matrix.",
+   "origine": "bloc officiel adapté",
+   "prepa": [
+    "ascii"
+   ]
+  },
+  {
+   "n": 73,
+   "slug": "deux-tons",
+   "nom": "Deux tons",
+   "famille": "Looks",
+   "voit": "L'image passe en deux couleurs d'imprimerie, en petits points.",
+   "origine": "bloc officiel adapté",
+   "prepa": [
+    "deux"
+   ]
+  },
+  {
+   "n": 74,
+   "slug": "camescope",
+   "nom": "Caméscope",
+   "famille": "Looks",
+   "voit": "REC, batterie, date et compteur : ta vidéo filmée au caméscope.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 75,
+   "slug": "pellicule",
+   "nom": "Pellicule",
+   "famille": "Looks",
+   "voit": "Grain de film et bords sombres, pour un rendu ciné.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 76,
+   "slug": "avant-apres",
+   "nom": "Avant, après",
+   "famille": "Looks",
+   "voit": "Une ligne passe sur l'image : d'un côté brute, de l'autre retouchée.",
+   "origine": "bloc officiel adapté",
+   "prepa": []
+  },
+  {
+   "n": 77,
+   "slug": "cercle-dessine",
+   "nom": "Cercle dessiné",
+   "famille": "Annotations",
+   "voit": "Un cercle se dessine à la main autour d'un détail, avec une légende.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 78,
+   "slug": "fleche-dessinee",
+   "nom": "Flèche dessinée",
+   "famille": "Annotations",
+   "voit": "Une flèche au feutre se dessine et pointe un détail.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 79,
+   "slug": "projecteur",
+   "nom": "Projecteur",
+   "famille": "Annotations",
+   "voit": "Tout s'assombrit sauf un cercle de lumière sur ce qui compte.",
+   "origine": "bloc officiel",
+   "prepa": []
+  },
+  {
+   "n": 80,
+   "slug": "bulle-dessinee",
+   "nom": "Bulle dessinée",
+   "famille": "Annotations",
+   "voit": "Une bulle de BD dessinée à la main sort de ta bouche avec le texte.",
+   "origine": "bloc officiel",
+   "prepa": []
+  }
+ ]
+}

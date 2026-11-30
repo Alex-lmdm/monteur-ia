@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 2 · Zoom lent (bibliothèque d'effets Monteur IA).
+  La caméra s'approche doucement pendant toute la phrase : de l'intensité sans coupe.
+  Réglages : FORCE (1,15 à 1,3), CENTRE (le visage), durée = la phrase.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { position: absolute; inset: 0; transform-origin: 480px 640px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e02" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="v" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const FORCE = 1.28;
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#cam", { scale: 1 }, { scale: FORCE, duration: DUREE_EFFET, ease: "sine.inOut" }, 0);
+  window.__timelines["e02"] = tl;
+</script>
+</body>
+</html>

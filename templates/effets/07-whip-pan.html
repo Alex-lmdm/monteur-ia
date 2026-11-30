@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 7 · Balayage rapide (bibliothèque d'effets Monteur IA).
+  Inspiré du bloc officiel HyperFrames « whip-pan-cut » (Apache-2.0) : le plan part sur le côté dans
+  un flou de vitesse horizontal, le plan suivant arrive du côté opposé, à la même vitesse.
+  Le flou est un filtre SVG horizontal seulement (un flou CSS ordinaire flouterait aussi en hauteur).
+  Ici le plan suivant est le même passage en plan serré : la parole continue.
+  Réglages : COUPE (instant du balayage), sens (x négatif = vers la gauche).
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .plan { position: absolute; inset: 0; }
+  #planA { filter: url(#flouA); }
+  #planB { filter: url(#flouB); }
+  #serre { position: absolute; inset: 0; transform: scale(1.55); transform-origin: 470px 600px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="flouA" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur id="fbA" stdDeviation="0 0"/></filter>
+  <filter id="flouB" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur id="fbB" stdDeviation="0 0"/></filter>
+</svg>
+<div id="root" data-composition-id="e07" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="planA" class="plan clip" data-start="0" data-duration="2.8" data-track-index="2">
+    <video id="vA" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="2.8" data-track-index="0"></video>
+  </div>
+  <div id="planB" class="plan clip" data-start="2.44" data-duration="2.76" data-track-index="3">
+    <div id="serre">
+      <video id="vB" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="2.44" data-media-start="2.44" data-duration="2.76" data-track-index="1"></video>
+    </div>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  // les deux plans forment une seule bande qui glisse : aucun vide entre eux
+  const COUPE = 2.62, DEMI = 0.17;
+  const tl = gsap.timeline({ paused: true });
+  const glisse = { duration: 2 * DEMI, ease: "power4.inOut" };
+  tl.fromTo("#planA", { x: 0 }, { x: -1180, ...glisse }, COUPE - DEMI);
+  tl.fromTo("#planB", { x: 1180 }, { x: 0, ...glisse }, COUPE - DEMI);
+  tl.to("#fbA", { attr: { stdDeviation: "90 0" }, duration: DEMI, ease: "power2.in" }, COUPE - DEMI);
+  tl.fromTo("#fbB", { attr: { stdDeviation: "90 0" } }, { attr: { stdDeviation: "0 0" }, duration: DEMI + 0.05, ease: "power2.out" }, COUPE);
+  window.__timelines["e07"] = tl;
+</script>
+</body>
+</html>

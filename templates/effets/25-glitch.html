@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 25 · Glitch (bibliothèque d'effets Monteur IA).
+  L'image se brouille : les couleurs se décalent (rouge, vert, bleu séparés par des filtres SVG puis
+  recomposés en mode « screen »), des bandes horizontales sautent, des lignes de balayage clignotent,
+  puis on passe au plan suivant. Tous les sauts sont calculés d'avance (aucun hasard au rendu).
+  Réglages : COUPE, DUREE du glitch, FORCE des décalages.
+  Plan A (large) au-dessus, plan B (le même passage en plan serré) dessous : la transition retire A
+  sur le mot COUPE et la parole continue. Sur un vrai montage, B est le plan suivant.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .plan { position: absolute; inset: 0; overflow: hidden; }
+  .serre { position: absolute; inset: 0; transform: scale(1.55); transform-origin: 470px 600px; }
+  #rgb { position: absolute; inset: 0; background: #000; overflow: hidden; }
+  .canal { position: absolute; inset: 0; }
+  #cR { filter: url(#rouge); } #cV { filter: url(#vert); mix-blend-mode: screen; } #cB { filter: url(#bleu); mix-blend-mode: screen; }
+  .bande { position: absolute; left: 0; width: 1080px; overflow: hidden; opacity: 0; }
+  .bande video { position: absolute; left: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #balayage { position: absolute; inset: 0; opacity: 0;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 2px, transparent 2px 6px); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rouge"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+  <filter id="vert"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+  <filter id="bleu"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+</svg>
+<div id="root" data-composition-id="e25" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="planB" class="plan"><div class="serre">
+    <video id="vB" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div></div>
+  <div id="rgb" class="clip" data-start="0" data-duration="2.64" data-track-index="6">
+    <div id="cR" class="canal"><video id="vR" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="2.64" data-track-index="2"></video></div>
+    <div id="cV" class="canal"><video id="vV" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="2.64" data-track-index="3"></video></div>
+    <div id="cB" class="canal"><video id="vBl" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="2.64" data-track-index="4"></video></div>
+  </div>
+  <div id="b1" class="bande clip" style="top:610px;height:120px" data-start="0" data-duration="5.2" data-track-index="9">
+    <video id="vb1" src="../assets/temoin.mp4" muted playsinline style="top:-610px" data-start="0" data-duration="5.2" data-track-index="10"></video></div>
+  <div id="b2" class="bande clip" style="top:1180px;height:70px" data-start="0" data-duration="5.2" data-track-index="11">
+    <video id="vb2" src="../assets/temoin.mp4" muted playsinline style="top:-1180px" data-start="0" data-duration="5.2" data-track-index="12"></video></div>
+  <div id="balayage" class="clip" data-start="0" data-duration="5.2" data-track-index="13"></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const COUPE = 2.62;
+  const tl = gsap.timeline({ paused: true });
+  const DUREE = 0.5, FORCE = 26, PAS = 1 / 30;
+  let g = 0x2f6e1d3b;
+  const alea = () => ((g = (g * 1664525 + 1013904223) >>> 0) / 4294967296) - 0.5;
+  tl.set(["#b1"], { opacity: 0 }, 0);
+  for (let t = COUPE - DUREE * 0.6; t < COUPE + DUREE * 0.4; t += PAS) {
+    const k = 1 - Math.abs(t - COUPE) / DUREE;   // plus fort au moment de la coupe
+    tl.set("#cR", { x: -FORCE * k * (1 + alea()) }, t);
+    tl.set("#cB", { x: FORCE * k * (1 + alea()), y: 6 * alea() }, t);
+    tl.set("#b1", { opacity: alea() > -0.15 ? 1 : 0, x: 90 * k * alea() * 2 }, t);
+    tl.set("#b2", { opacity: alea() > 0 ? 1 : 0, x: 140 * k * alea() * 2 }, t);
+    tl.set("#balayage", { opacity: 0.6 * k + 0.2 * alea() }, t);
+    tl.set("#planB", { x: t > COUPE ? 30 * k * alea() : 0 }, t);
+  }
+  const fin = COUPE + DUREE * 0.4;
+  tl.set("#b1", { opacity: 0, x: 0 }, fin);
+  tl.set("#b2", { opacity: 0, x: 0 }, fin);
+  tl.set("#balayage", { opacity: 0 }, fin);
+  tl.set("#planB", { x: 0 }, fin);
+  window.__timelines["e25"] = tl;
+</script>
+</body>
+</html>

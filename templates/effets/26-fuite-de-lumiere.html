@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 26 · Fuite de lumière (bibliothèque d'effets Monteur IA).
+  Inspiré du bloc officiel HyperFrames « organic-light-leak-overlay » (Apache-2.0) : une lueur
+  chaude de pellicule (orange, rouge, jaune) traverse l'image en mode « screen » et masque la coupe
+  au plus fort de sa lumière. Couleurs de pellicule, volontairement hors de la charte.
+  Réglages : COUPE, sens de passage, intensité.
+  Plan A (large) au-dessus, plan B (le même passage en plan serré) dessous : la transition retire A
+  sur le mot COUPE et la parole continue. Sur un vrai montage, B est le plan suivant.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .plan { position: absolute; inset: 0; overflow: hidden; }
+  .serre { position: absolute; inset: 0; transform: scale(1.55); transform-origin: 470px 600px; }
+  #lueur { position: absolute; left: -900px; top: -200px; width: 2400px; height: 2400px; mix-blend-mode: screen; opacity: 0;
+    background:
+      radial-gradient(closest-side at 38% 40%, rgba(255, 150, 40, 0.95), rgba(255, 90, 20, 0.55) 45%, transparent 75%),
+      radial-gradient(closest-side at 62% 58%, rgba(255, 60, 30, 0.8), transparent 70%),
+      radial-gradient(closest-side at 50% 30%, rgba(255, 230, 120, 0.85), transparent 60%); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e26" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="planB" class="plan"><div class="serre">
+    <video id="vB" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div></div>
+  <div id="planA" class="plan clip" data-start="0" data-duration="2.64" data-track-index="5">
+    <video id="vA" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="2.64" data-track-index="1"></video>
+  </div>
+  <div id="lueur" class="clip" data-start="0" data-duration="5.2" data-track-index="8"></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const COUPE = 2.62;
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#lueur", { x: -500, y: 300, opacity: 0, rotation: -10 },
+    { x: 700, y: -150, rotation: 12, duration: 1.4, ease: "sine.inOut" }, COUPE - 0.7);
+  tl.to("#lueur", { opacity: 1, duration: 0.6, ease: "power2.out" }, COUPE - 0.7);
+  tl.to("#lueur", { opacity: 0, duration: 0.6, ease: "power2.in" }, COUPE + 0.1);
+  window.__timelines["e26"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 23 · Plongée dans une lettre (bibliothèque d'effets Monteur IA).
+  Le mot dit apparaît en géant, on voit déjà le plan suivant à travers le trou du « O », puis la
+  caméra plonge dans ce trou jusqu'à ce qu'il remplisse l'écran. Le trou est une ellipse (clipPath
+  SVG) posée dans l'anneau de la lettre ; lettres et ellipse grossissent ensemble autour du même centre.
+  Réglages : le mot, la lettre à trou et son centre (CX, CY), la taille du trou.
+  Plan A (large) au-dessus, plan B (le même passage en plan serré) dessous : la transition retire A
+  sur le mot COUPE et la parole continue. Sur un vrai montage, B est le plan suivant.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .plan { position: absolute; inset: 0; overflow: hidden; }
+  .serre { position: absolute; inset: 0; transform: scale(1.55); transform-origin: 470px 600px; }
+  #fenetre { position: absolute; inset: 0; clip-path: url(#trou); }
+  #fenetre .serre { transform: scale(1.55); }
+  #mot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 423px 970px; opacity: 0; }
+  #mot span { position: absolute; top: 840px; width: 190px; text-align: center; font-family: var(--brand-font-captions); font-size: 260px; line-height: 1;
+    color: var(--brand-accent); -webkit-text-stroke: 8px var(--brand-stroke); paint-order: stroke fill; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <clipPath id="trou" clipPathUnits="userSpaceOnUse"><ellipse id="ell" cx="423" cy="970" rx="54" ry="80"/></clipPath>
+</svg>
+<div id="root" data-composition-id="e23" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="planB" class="plan"><div class="serre">
+    <video id="vB" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div></div>
+  <div id="planA" class="plan clip" data-start="0" data-duration="3.4" data-track-index="5">
+    <video id="vA" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="3.4" data-track-index="1"></video>
+  </div>
+  <div id="fenetre" class="clip" data-start="0" data-duration="5.2" data-track-index="6"><div class="serre">
+    <video id="vF" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="2"></video>
+  </div></div>
+  <div id="mot" class="clip" data-start="0" data-duration="3.4" data-track-index="7">
+    <span style="left:122px">C</span><span style="left:328px">O</span><span style="left:534px;width:225px">D</span><span style="left:775px;width:182px">E</span>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const COUPE = 2.62;
+  const tl = gsap.timeline({ paused: true });
+  // le mot apparaît sur « Claude Code » ; le trou du O montre déjà le plan suivant
+  tl.set("#fenetre", { opacity: 0 }, 0);
+  tl.fromTo("#mot", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 1.2);
+  tl.set("#fenetre", { opacity: 1 }, 1.2);
+  // la plongée : lettres et trou grossissent ensemble autour du centre du O
+  tl.to("#mot", { scale: 34, duration: 0.85, ease: "power4.in" }, COUPE - 0.6);
+  tl.to("#ell", { attr: { rx: 54 * 34, ry: 80 * 34 }, duration: 0.85, ease: "power4.in" }, COUPE - 0.6);
+  window.__timelines["e23"] = tl;
+</script>
+</body>
+</html>

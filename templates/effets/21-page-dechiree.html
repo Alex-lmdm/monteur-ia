@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 21 · Page déchirée (bibliothèque d'effets Monteur IA).
+  Inspiré du bloc officiel HyperFrames « torn-paper-rip » (Apache-2.0) : bord déchiré irrégulier,
+  âme du papier visible le long de la déchirure, ombre qui grandit. Ici l'image se déchire en deux
+  moitiés qui s'écartent comme deux pages, sur un mot, et laissent voir le plan suivant dessous
+  (le même passage, en plan serré). La parole continue : rien n'est coupé.
+  Réglages : DECHIRE (instant de la déchirure), PAPIER (couleur de l'âme du papier), graine du bord.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #planB { position: absolute; inset: 0; transform: scale(1.55); transform-origin: 470px 430px; }
+  .moitie { position: absolute; inset: 0; filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.45)); }
+  #moitieG { transform-origin: 0px 1920px; }
+  #moitieD { transform-origin: 1080px 1920px; }
+  .ame { position: absolute; inset: 0; background: #f6f1e7; }
+  .contenu { position: absolute; inset: 0; overflow: hidden; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e21" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <!-- le plan suivant, dessous : le même passage en plan serré -->
+  <div id="planB">
+    <video id="videoB" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div>
+  <!-- les deux moitiés de la page, visibles dès la déchirure -->
+  <div id="moitieG" class="moitie clip" data-start="2.55" data-duration="2.65" data-track-index="4">
+    <div class="ame" id="ameG"></div>
+    <div class="contenu" id="contenuG">
+      <video id="videoG" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="2.55" data-media-start="2.55" data-duration="2.65" data-track-index="1"></video>
+    </div>
+  </div>
+  <div id="moitieD" class="moitie clip" data-start="2.55" data-duration="2.65" data-track-index="5">
+    <div class="ame" id="ameD"></div>
+    <div class="contenu" id="contenuD">
+      <video id="videoD" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="2.55" data-media-start="2.55" data-duration="2.65" data-track-index="2"></video>
+    </div>
+  </div>
+  <!-- la page intacte jusqu'à la déchirure -->
+  <video id="videoA" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="2.55" data-track-index="3"></video>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const DECHIRE = 2.55;
+
+  // Bord déchiré : une ondulation lente + des fibres, tiré d'une graine fixe (aucun hasard au rendu).
+  let graine = 0x7a9e11cf;
+  const alea = () => ((graine = (graine * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const RANGS = 64, X0 = 548;
+  const bord = [], ame = [];
+  const k1 = alea() * 6, k2 = alea() * 6;
+  for (let i = 0; i <= RANGS; i++) {
+    const y = -60 + (2040 * i) / RANGS;
+    const vague = Math.sin(i * 0.21 + k1) * 26 + Math.sin(i * 0.53 + k2) * 11;
+    const fibre = (alea() - 0.5) * 14;
+    const x = X0 + vague + fibre;
+    bord.push([x, y]);
+    ame.push([x + 7 + alea() * 9, y]); // âme du papier : 7 à 16 px de blanc le long du bord
+  }
+  const pts = (a) => a.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(", ");
+  const gauche = (a) => `polygon(-400px -60px, ${pts(a)}, -400px 1980px)`;
+  const droite = (a) => `polygon(1480px -60px, ${pts(a)}, 1480px 1980px)`;
+  const ameMiroir = ame.map(([x, y], i) => [2 * bord[i][0] - x, y]);
+  document.getElementById("contenuG").style.clipPath = gauche(bord);
+  document.getElementById("ameG").style.clipPath = gauche(ame);
+  document.getElementById("contenuD").style.clipPath = droite(bord);
+  document.getElementById("ameD").style.clipPath = droite(ameMiroir);
+
+  const tl = gsap.timeline({ paused: true });
+  // la tension (le papier résiste), puis les deux pages s'ouvrent et partent
+  tl.fromTo("#moitieG", { x: 0, y: 0, rotation: 0 }, { x: -18, rotation: -1.2, duration: 0.12, ease: "power1.out" }, DECHIRE);
+  tl.fromTo("#moitieD", { x: 0, y: 0, rotation: 0 }, { x: 18, rotation: 1.2, duration: 0.12, ease: "power1.out" }, DECHIRE);
+  tl.to("#moitieG", { x: -820, y: 120, rotation: -14, duration: 0.75, ease: "power2.in" }, DECHIRE + 0.12);
+  tl.to("#moitieD", { x: 820, y: 90, rotation: 12, duration: 0.75, ease: "power2.in" }, DECHIRE + 0.12);
+  window.__timelines["e21"] = tl;
+</script>
+</body>
+</html>

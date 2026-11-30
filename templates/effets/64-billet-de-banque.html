@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 64 · Billet de banque (bibliothèque d'effets Monteur IA).
+  Le plan devient un billet de banque gravé : portrait vivant en taille-douce (la vidéo détourée,
+  regravée image par image : tools/effets.py preparer, « gravure »), guilloches, sceau, et un vrai
+  chiffre qui défile dans le cartouche. Encre verte sur papier crème : objet réel, hors charte.
+  Réglages : TITRE, CHIFFRE, LIBELLE, ARRIVE.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { position: absolute; inset: 0; transform-origin: 480px 640px; }
+  #billet { position: absolute; inset: 0; background: #efe8d4; color: #24513a; font-family: Georgia, "Times New Roman", serif; }
+  #guilloche { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #guilloche path, #guilloche circle, #guilloche rect { fill: none; stroke: #24513a; }
+  #cadre { position: absolute; left: 60px; top: 150px; width: 960px; height: 1620px; border: 6px double #24513a; }
+  #banque { position: absolute; left: 0; width: 1080px; top: 210px; text-align: center; font-size: 46px; letter-spacing: 0.22em; }
+  #serie { position: absolute; left: 110px; top: 285px; font-size: 30px; letter-spacing: 0.1em; color: #8a3b2f; }
+  #ovale { position: absolute; left: 190px; top: 360px; width: 700px; height: 820px; border-radius: 50%; overflow: hidden;
+    border: 10px solid #24513a; box-shadow: 0 0 0 14px #efe8d4, 0 0 0 18px #24513a; background: #efe8d4; }
+  #ovale video { position: absolute; left: -140px; top: -230px; width: 1080px; height: 1920px; }
+  #cartouche { position: absolute; left: 140px; top: 1270px; width: 800px; height: 260px; border: 4px solid #24513a; border-radius: 14px;
+    text-align: center; background: rgba(239, 232, 212, 0.9); }
+  #chiffre { font-size: 150px; line-height: 190px; font-variant-numeric: tabular-nums; }
+  #libelle { font-size: 38px; letter-spacing: 0.18em; margin-top: -18px; }
+  .coin { position: absolute; font-size: 56px; padding: 6px 18px; border: 3px solid #24513a; background: #efe8d4; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e64" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam">
+    <video id="v" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div>
+  <div id="billet" class="clip" data-start="0" data-duration="5.2" data-track-index="2">
+    <svg id="guilloche" viewBox="0 0 1080 1920"></svg>
+    <div id="cadre"></div>
+    <div id="banque">BANQUE DU MONTAGE</div>
+    <div id="serie">MIA 2026 · N° 000 001</div>
+    <div id="ovale"><video id="grave" src="../assets/temoin-gravure.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="1"></video></div>
+    <div id="cartouche"><div id="chiffre">0</div><div id="libelle">VUES · MONTÉ PAR L'IA</div></div>
+    <div class="coin" style="left:80px; top:1650px">1</div><div class="coin" style="right:80px; top:1650px">1</div>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const tl = gsap.timeline({ paused: true });
+  // graine fixe : le « hasard » est le même à chaque rendu
+  let graine = 0x1234567;
+  const alea = () => (graine = (graine * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const CHIFFRE = 100000, ARRIVE = 1.0;
+  const fr = (n) => Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, "\u2009");
+  // guilloches : rosaces (épitrochoïdes) calculées, aucune image
+  const svg = document.getElementById("guilloche"), NS = "http://www.w3.org/2000/svg";
+  function rosace(cx, cy, R, r, d, n, w) {
+    let dd = "";
+    for (let i = 0; i <= 720; i++) { const t = (i / 720) * Math.PI * 2 * n;
+      const x = cx + (R + r) * Math.cos(t) - d * Math.cos(((R + r) / r) * t), y = cy + (R + r) * Math.sin(t) - d * Math.sin(((R + r) / r) * t);
+      dd += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
+    const p = document.createElementNS(NS, "path"); p.setAttribute("d", dd); p.setAttribute("stroke-width", w); p.setAttribute("opacity", 0.55); svg.appendChild(p);
+  }
+  rosace(540, 770, 300, 22, 60, 1, 1.2);
+  rosace(540, 770, 330, 30, 70, 1, 1);
+  rosace(540, 1690, 70, 9, 22, 1, 1.4);
+  for (let k = 0; k < 26; k++) { const y = 190 + k * 4; const p = document.createElementNS(NS, "path");
+    let dd = ""; for (let x = 90; x <= 990; x += 6) dd += (x === 90 ? "M" : "L") + x + " " + (y + 3 * Math.sin(x / 18 + k)).toFixed(1);
+    p.setAttribute("d", dd); p.setAttribute("stroke-width", 0.8); p.setAttribute("opacity", 0.35); svg.appendChild(p); }
+  tl.set("#billet", { opacity: 0 }, 0);
+  tl.fromTo("#billet", { opacity: 1, rotationX: 75, scale: 0.6, transformPerspective: 1600, y: 300 },
+    { rotationX: 0, scale: 1, y: 0, duration: 0.6, ease: "power3.out" }, ARRIVE);
+  for (let i = 0; i <= 50; i++) { const p = i / 50; tl.set("#chiffre", { textContent: fr(CHIFFRE * (1 - Math.pow(1 - p, 3))) }, ARRIVE + 0.5 + p * 2.0); }
+  window.__timelines["e64"] = tl;
+</script>
+</body>
+</html>

@@ -106,3 +106,5 @@ youtube/*/AGENTS.md
 # Reel Cloneur™ : analyses de Reels (vidéos tierces) et son téléchargeur
 clones/
 .reel-cloneur-venv/
+# Outils de calcul d'image des effets (tools/effets.py), installés au premier effet qui en a besoin.
+.effets-venv/

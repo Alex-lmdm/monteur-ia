@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!--
+  Effet 27 · Iris (bibliothèque d'effets Monteur IA).
+  Inspiré du bloc officiel HyperFrames « iris-reveal » (Apache-2.0) : un cercle s'ouvre depuis le
+  visage et révèle le plan suivant, bordé d'un anneau à la couleur de la marque.
+  Réglages : CENTRE (x, y), COUPE, durée d'ouverture.
+  Plan A (large) au-dessus, plan B (le même passage en plan serré) dessous : la transition retire A
+  sur le mot COUPE et la parole continue. Sur un vrai montage, B est le plan suivant.
+-->
+<script src="../assets/vendor/gsap.min.js"></script>
+<link rel="stylesheet" href="../brand/fonts.css">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-bg); }
+  .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .plan { position: absolute; inset: 0; overflow: hidden; }
+  .serre { position: absolute; inset: 0; transform: scale(1.55); transform-origin: 470px 600px; }
+  #ouvert { position: absolute; inset: 0; clip-path: circle(0px at 480px 640px); }
+  #anneau { position: absolute; left: 480px; top: 640px; width: 0; height: 0; border-radius: 50%;
+    border: 14px solid var(--brand-accent); transform: translate(-50%, -50%); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="e27" data-start="0" data-duration="5.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="planB" class="plan"><div class="serre">
+    <video id="vB" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="0"></video>
+  </div></div>
+  <div id="planA" class="plan clip" data-start="0" data-duration="3.2" data-track-index="5">
+    <video id="vA" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="3.2" data-track-index="1"></video>
+  </div>
+  <div id="ouvert" class="clip" data-start="0" data-duration="5.2" data-track-index="6"><div class="serre">
+    <video id="vO" class="plein" src="../assets/temoin.mp4" muted playsinline data-start="0" data-duration="5.2" data-track-index="2"></video>
+  </div></div>
+  <div id="anneau" class="clip" data-start="0" data-duration="5.2" data-track-index="7"></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const DUREE_EFFET = Number(document.getElementById("root").dataset.duration);
+  const COUPE = 2.62;
+  const tl = gsap.timeline({ paused: true });
+  const R = 2300, D = 0.7;
+  tl.fromTo("#ouvert", { clipPath: "circle(0px at 480px 640px)" }, { clipPath: `circle(${R}px at 480px 640px)`, duration: D, ease: "power3.in" }, COUPE - 0.25);
+  tl.fromTo("#anneau", { width: 0, height: 0, opacity: 1 }, { width: 2 * R, height: 2 * R, duration: D, ease: "power3.in" }, COUPE - 0.25);
+  window.__timelines["e27"] = tl;
+</script>
+</body>
+</html>
