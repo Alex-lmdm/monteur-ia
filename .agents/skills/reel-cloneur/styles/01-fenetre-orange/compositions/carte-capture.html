@@ -205,7 +205,8 @@
 
       window.__timelines = window.__timelines || {};
       var tl = gsap.timeline({ paused: true });
-      var duree = parseFloat(root.getAttribute('data-duration'));
+      // Durée lue sur le panneau .clip : au rendu, la racine perd son data-duration (04/12/2026).
+      var duree = parseFloat(root.querySelector('.clip').getAttribute('data-duration'));
       // La fenêtre arrive floue et transparente, nette en 0,2 s, et se resserre en se posant.
       tl.fromTo(S + '.fenetre', { opacity: 0, filter: 'blur(14px)' },
         { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power2.out' }, 0);

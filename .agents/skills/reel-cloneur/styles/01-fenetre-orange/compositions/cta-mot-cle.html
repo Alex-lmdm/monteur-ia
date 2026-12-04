@@ -57,7 +57,8 @@
       root.querySelector('.pilule').textContent = '“' + DONNEES.motCle + '”';
       window.__timelines = window.__timelines || {};
       var tl = gsap.timeline({ paused: true });
-      var duree = parseFloat(root.getAttribute('data-duration'));
+      // Durée lue sur le panneau .clip : au rendu, la racine perd son data-duration (04/12/2026).
+      var duree = parseFloat(root.querySelector('.clip').getAttribute('data-duration'));
       // Entrée : opacity + scale seulement (la rangée centre la pilule sur y = 1340).
       tl.fromTo(S + '.pilule', { opacity: 0, scale: 0.7 },
         { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2.2)' }, DONNEES.t);

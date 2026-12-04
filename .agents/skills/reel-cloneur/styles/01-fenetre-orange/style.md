@@ -165,6 +165,9 @@ Ce style est un look : il se monte sur n'importe quelle vidéo (une histoire, un
     Reel, détourage local gratuit), puis `masque` dans DONNÉES ;
   - `carte-capture.html` : entre les cartes, une vue toutes les 1 à 2 s, calée sur les mots ;
   - `cta-mot-cle.html` : la dernière phrase, avec sous-titres.
+- **Durée des pièces (04/12/2026)** : au rendu, la racine d'une sous-composition perd son
+  `data-duration` ; une pièce qui la lisait là recevait NaN (curseur figé, fin de timeline à NaN).
+  Les pièces la lisent sur leur panneau `.clip` : garder cette ligne en les remplissant.
 - **Images** : logos par le skill `thesvg` (couleurs d'origine) dans `assets/logos/` ; captures
   des sites publics des outils, faites par le monteur (navigateur sans profil, 1280 × 800 à
   l'échelle 2, recadrées en 1350 × 830) dans `assets/images/captures/`. Jamais d'image générée.

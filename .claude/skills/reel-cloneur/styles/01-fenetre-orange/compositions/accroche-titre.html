@@ -113,7 +113,8 @@
 
       window.__timelines = window.__timelines || {};
       var tl = gsap.timeline({ paused: true });
-      var duree = parseFloat(root.getAttribute('data-duration'));
+      // Durée lue sur le panneau .clip : au rendu, la racine perd son data-duration (04/12/2026).
+      var duree = parseFloat(root.querySelector('.clip').getAttribute('data-duration'));
       // Tuiles : apparition en 0,4 s, puis dérive lente (déplacement = x/y, déterministe).
       LOGOS.forEach(function (g, i) {
         var T = S + '.tuile-' + i;

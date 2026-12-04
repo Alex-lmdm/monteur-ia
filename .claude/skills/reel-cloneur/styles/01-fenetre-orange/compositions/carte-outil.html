@@ -154,7 +154,8 @@
 
       window.__timelines = window.__timelines || {};
       var tl = gsap.timeline({ paused: true });
-      var duree = parseFloat(root.getAttribute('data-duration'));
+      // Durée lue sur le panneau .clip : au rendu, la racine perd son data-duration (04/12/2026).
+      var duree = parseFloat(root.querySelector('.clip').getAttribute('data-duration'));
       // Flash blanc : tout est déjà posé dessous, il s'efface.
       tl.fromTo(S + '.flash', { opacity: 0.92 }, { opacity: 0, duration: 0.4, ease: 'power2.out' }, 0);
       // Étiquette tapée lettre à lettre (déterministe : un set par lettre).
